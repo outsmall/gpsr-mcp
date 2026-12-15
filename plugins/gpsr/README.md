@@ -1,6 +1,6 @@
 # GPSR listing checks for Claude Code
 
-Review the [server](https://www.npmjs.com/package/gpsr-mcp/v/0.3.0) and this plugin before enabling them. Use Node.js 22+ and npm. A first launch may download npm dependencies. The plugin has no hooks. It runs one local MCP server and includes an optional worksheet converter.
+Review the [server](https://www.npmjs.com/package/gpsr-mcp/v/0.3.1) and this plugin before enabling them. Use Node.js 22+ and npm. A first launch may download npm dependencies. The plugin has no hooks. It runs one local MCP server and includes an optional worksheet converter.
 
 ~~~sh
 claude plugin marketplace add outsmall/gpsr-mcp
@@ -16,7 +16,9 @@ The sample has two products. The first lacks three responsible person fields. Th
 If you prefer to work without an AI client, from this plugin directory in bash run
 
 ~~~sh
-node skills/check-gpsr-sheet/convert.mjs < skills/check-gpsr-sheet/example.csv | npx -y gpsr-mcp@0.3.0 --stdin
+node skills/check-gpsr-sheet/convert.mjs < skills/check-gpsr-sheet/example.csv | npx -y gpsr-mcp@0.3.1 --stdin
 ~~~
 
 Never infer compliance, an appointment or a right to sell from the report. This is an independent plugin by Xiaochu Compliance.
+
+[MIT license](LICENSE) · [Xiaochu Compliance and the optional online case library](https://github.com/outsmall/gpsr-mcp#about-xiaochu-compliance)

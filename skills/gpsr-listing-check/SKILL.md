@@ -18,8 +18,8 @@ Prefer the connected MCP tool `review_listing_fields`. Inspect its schema first.
 If no MCP server is connected, use the following commands only when local package execution is allowed. The first invocation may download dependencies from npm. Use Node.js 22 or later. Pass the JSON through standard input. Do not use a remote fallback.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.0 --schema
-npx -y gpsr-mcp@0.3.0 --stdin < input.json
+npx -y gpsr-mcp@0.3.1 --schema
+npx -y gpsr-mcp@0.3.1 --stdin < input.json
 ~~~
 
 ## Synthetic input

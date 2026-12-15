@@ -1,9 +1,9 @@
 {
   "name": "gpsr-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "GPSR MCP server and local CLI to find missing EU responsible person, manufacturer and safety fields in product listings.",
   "author": "Xiaochu Compliance",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
