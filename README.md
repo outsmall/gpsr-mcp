@@ -116,4 +116,17 @@ Call `review_listing_fields` with the following arguments. Use 1–100 rows per 
 
 The example flags missing manufacturer contact fields, product type and responsible person information. For `manufacturerOutsideEU` pass `true`, `false` or `null` if unknown. For `safetyInfo` use `needed`, `reviewed_not_needed` or `unknown`. The `tools/list` schema enumerates every accepted field.
 
+## Optional online GPSR precheck
+
+Only have a product description? For example, “We make cotton travel pouches for adults. What safety information is missing for France?”
+
+The local checker keeps working offline. To use the separate online service, add **one** Streamable HTTP connection in a compatible MCP client. Choose [English](https://xiaochucompliance.com/agent-hub?lang=en#connections) or [中文](https://xiaochucompliance.com/agent-hub?lang=zh#connections) for setup guidance.
+
+- English `https://xiaochucompliance.com/mcp?lang=en`
+- 中文 `https://xiaochucompliance.com/mcp?lang=zh`
+
+The online tool `assess_product_intake` receives the description you choose to share. Use generic details only. Never forward local rows, identifiers, files or contact details. A preliminary check cannot approve a product or submit an application.
+
+**中文**　如果还没有商品清单，可以单独连接上面的中文在线初筛。比如问“我们生产成人用棉布旅行袋，卖到法国还缺哪些安全资料？”只提供商品概况，不要传本地清单、编号、文件或联系方式。初筛不会批准产品或代交申请。只用本地工具无需联网调用这项服务。
+
 Independent software by [Xiaochu Compliance](https://xiaochucompliance.com/). Not an EU institution or official validation service.
