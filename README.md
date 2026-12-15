@@ -6,7 +6,7 @@ Check a product catalog for missing **manufacturer, EU responsible person and sa
 
 ## Connect an AI assistant with npm
 
-Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.1.0 server supports the MCP tool below.
+Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.2.0 server supports the MCP tool below.
 
 ~~~json
 {
@@ -15,7 +15,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
       "command": "npx",
       "args": [
         "-y",
-        "gpsr-mcp@0.1.0"
+        "gpsr-mcp@0.2.0"
       ]
     }
   }
@@ -24,7 +24,9 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
 
 ## Try a sample without an MCP client
 
-With v0.2.0 or later, run the following. For an unreleased checkout, run the source installation below and use `node server.mjs --demo`.
+[View sample input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json) · [See the matching report](https://github.com/outsmall/gpsr-mcp/blob/main/examples/report.json)
+
+To try the built-in demo on your computer, run the following.
 
 ~~~sh
 npx -y gpsr-mcp@0.2.0 --demo

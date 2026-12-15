@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "row": 1,
+      "ref": "demo-A",
+      "missing": [
+        "manufacturerPostal",
+        "manufacturerElectronic",
+        "productType",
+        "responsibleName",
+        "responsiblePostal",
+        "responsibleElectronic"
+      ],
+      "review": [
+        "Check warning and safety information needs"
+      ]
+    },
+    {
+      "row": 2,
+      "ref": "demo-B",
+      "missing": [],
+      "review": [
+        "Confirm manufacturer establishment and applicable roles",
+        "Check warning and safety information needs"
+      ]
+    }
+  ],
+  "rowsWithGaps": 1,
+  "note": "Presence only. Verify scope, identity, coverage and safety information with a human reviewer.",
+  "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng"
+}

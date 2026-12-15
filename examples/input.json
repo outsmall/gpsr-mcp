@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "ref": "demo-A",
+      "manufacturerOutsideEU": true,
+      "provided": [
+        "manufacturerName",
+        "productImage",
+        "productIdentifier"
+      ],
+      "safetyInfo": "unknown"
+    },
+    {
+      "ref": "demo-B",
+      "manufacturerOutsideEU": null,
+      "provided": [
+        "manufacturerName",
+        "productImage",
+        "productIdentifier",
+        "manufacturerPostal",
+        "manufacturerElectronic",
+        "productType"
+      ],
+      "safetyInfo": "unknown"
+    }
+  ]
+}
