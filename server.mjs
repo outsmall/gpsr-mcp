@@ -62,7 +62,7 @@ if (mode === '--schema') {
   console.error('Use --schema, --demo, --stdin or no arguments for MCP stdio.');
   process.exitCode = 1;
 } else {
-const server = new McpServer({name:'gpsr-mcp',version:'0.3.1'});
+const server = new McpServer({name:'gpsr-mcp',version:'0.3.2'});
 server.registerTool('review_listing_fields', {
   title:'GPSR listing worksheet',
   description:'Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields and human review prompts, never a legal verdict.',

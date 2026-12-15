@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: node tests/worksheet.mjs
+      - run: node tests/links.mjs
       - run: npm pack --dry-run --ignore-scripts
       - if: github.event_name == 'release' && !github.event.release.prerelease
         run: npm publish --dry-run --ignore-scripts --access public

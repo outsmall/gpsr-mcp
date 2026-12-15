@@ -1,31 +1,288 @@
-# GPSR MCP server for EU product listings
+# GPSR MCP · Find missing EU listing details before you ship
 
-Check a product catalog for missing **manufacturer, EU responsible person and safety information** before a human reviews an online offer under the General Product Safety Regulation (GPSR). The local Node.js server exposes one Model Context Protocol (MCP) tool, `review_listing_fields`, over stdio. It accepts 1–100 rows per call.
+[中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
-[npm package](https://www.npmjs.com/package/gpsr-mcp) · [Source installation](#run-from-source) · [中文说明](#zh)
+**Your stock is in a European warehouse. Your ads are running. Then the marketplace asks for the EU responsible person’s contact details.**
 
-[Quick start](#quick-start) · [Agent reference](#agent-reference) · [Worked example](#worked-example) · [About Xiaochu](#about-xiaochu-compliance) · [Series and SKU pricing](#product-series-and-skus) · [中文说明](#zh) · [MIT](#license)
+Did someone leave the address off the listing? Did your export drop a column? If 400 offers share a template, how many of them need the same fix?
 
-## Quick start
-
-**Hundreds of SKUs can fit in one confirmed product series.** Review listings individually, then compare EU Responsible Person fees by covered series. [See the 400-SKU example](#product-series-and-skus).
-
-Try the free local demo with Node.js 22+ and npm. No account, API key or store connection is required. The first run may download dependencies.
+**Run a free check before the shipment leaves your supplier.** No account, API key or store login required. With Node.js 22+ and npm, copy this command into a terminal.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.1 --demo
+npx -y gpsr-mcp@0.3.2 --demo
 ~~~
 
-**Expected result** — A mug lacks the EU responsible person’s name, postal address and electronic contact. One separate question asks whether safety text is needed. Route the three gaps to catalog operations and the safety question to a product reviewer.
+The demo uses a fictional mug. It finds **three missing contact fields and one safety question**. The first run may download dependencies. After installation the check runs locally.
 
-| Your goal | Start here |
+[See a two-product report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.2/examples/report.json) · [Try the sample spreadsheet](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.2/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Set up Claude Code](#check-a-spreadsheet-in-claude-code)
+
+## What can I find out before launch?
+
+| Your question | How GPSR MCP helps |
 | --- | --- |
-| Preview a result | Compare the [sample input](https://github.com/outsmall/gpsr-mcp/blob/v0.3.1/examples/input.json) and [matching report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.1/examples/report.json). |
-| Connect an AI assistant | Use the [local MCP setup](#connect-an-ai-assistant-with-npm) and call `review_listing_fields`. |
-| Add task instructions | See [agent skills](#give-an-agent-a-task) for compatible clients. |
-| Process a local file | Use `--stdin` for JSON and `--schema` for the accepted fields. |
-| Find EU safety evidence | See [the lighting chain case](#from-a-safety-alert-to-a-supplier-question) and official sources. |
-| Compare professional services | See [Xiaochu's plans](#service-prices-and-scope) and confirm the series covered. |
+| Have we missed anything? | See which manufacturer, product identification, EU responsible person and safety fields are missing from your worksheet. |
+| We already have a representative. Why check again? | You may have an appointment but still be missing details on the offer. Check the listing before paying for another service. |
+| Do we have to check every SKU by hand? | Your AI assistant can check up to 100 rows per call and work through larger catalogs in batches. |
+| What should I ask my supplier for? | Get a list of missing details and separate questions that need a person to investigate. |
+| Does a new colour need another appointment? | Identify the listings affected, then ask your representative to check the scope of your agreement. |
+| Do I have to share customer or supplier details? | No. Use anonymous references and field names. Keep real addresses, personal details and documents out of the worksheet. |
+| What does it cost? | The local software is free under the MIT license, including for commercial use. Your AI client may have its own fees and data policies. |
+
+## 1. Find the gap while you can still fix it
+
+Imagine a ceramic mug manufactured outside the EU. You have a photo, a model number and the manufacturer's contact information. The listing looks ready. Here is what the demo checks.
+
+| What is on the worksheet? | Result |
+| --- | --- |
+| Manufacturer name, postal address and electronic contact | Present |
+| Image, product type and identifier | Present |
+| EU responsible person’s name | **Missing** |
+| EU responsible person’s postal address | **Missing** |
+| EU responsible person’s electronic contact | **Missing** |
+| Does the mug need warnings or safety information? | **Needs review** |
+
+Start with the live listing. If the details are there, correct the export. If they are missing, ask the person who holds the appointment documents to confirm coverage for this model and supply the correct contact details. Give the safety question to someone who knows the product.
+
+You can assign those tasks before anyone orders new labels or holds a shipment.
+
+## 2. Turn 400 listings into a list of fixes your team can use
+
+Start with the items due to ship first. Record which fields appear on each offer. Keep the lookup between real SKUs and anonymous references on your own system. Ask a connected assistant:
+
+> Check this EU catalog with review_listing_fields. Group missing details by field and list the affected product references. If several rows have the same gap, flag the shared template for review. Put unresolved safety and language questions in a separate list.
+
+Suppose 80 items are missing the same electronic contact. Before chasing 80 records, inspect one listing and its template. If the export dropped a column, correct it and run the check again. If the template omitted the field, you now know which listings need a second look.
+
+- **Catalog operations** can compare the affected references with the live offers.
+- **Purchasing** can use the local reference map to group requests by supplier.
+- **Product safety reviewers** can focus on manufacturer location, warnings and destination languages.
+- **The person signing off the release** can compare the first and second reports to see what remains open.
+
+Four batches of 100 cover 400 SKUs. There is no charge per check. You can prepare worksheets from Amazon, Etsy, Shopify or your own store. The tool does not sign in, scrape pages or edit listings.
+
+## 3. Know what a complete row still leaves unanswered
+
+An address in Europe tells you where someone is based. Does their appointment cover this item? If the factory changed, have the documents been updated? If a warning is present, can shoppers in the destination country understand it?
+
+The report keeps **missing fields** and **questions for review** separate. If the manufacturer's location is unknown, the checker flags that uncertainty. If safety text is present, it still prompts a language and content review.
+
+A row can have zero missing fields and two open questions. The [worked example](#worked-example) shows exactly that. The checker cannot verify an address, assess test evidence, establish legal compliance or guarantee marketplace approval.
+
+## Have similar products been taken off the market?
+
+A supplier offers you a lighting chain for outdoor use. The contact fields look fine. What would you ask before confirming the order?
+
+In [Xiaochu’s online research assistant](https://xiaochucompliance.com/agent-hub?lang=en#connections), try asking:
+
+> Find a European safety alert for outdoor lighting chains. What went wrong, what action was recorded and what evidence should I ask the supplier for?
+
+[Safety Gate alert A12/0384/16](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/201050) describes an LED lighting chain promoted for outdoor use. Insufficient moisture protection created an electric shock risk. The record lists withdrawal from the market by the importer.
+
+That gives you a specific purchasing question. **Which test evidence supports outdoor use for the exact model I am ordering?**
+
+The online case library lets you look up similar products, hazards and reported measures. You can also find EU legal provisions and follow links to their official sources. This 2016 case predates the GPSR. It illustrates a risk and cannot establish whether a different product is compliant.
+
+These are optional online tools. The local checker never forwards a worksheet to them. Your AI client may process inputs remotely, so use anonymous data.
+
+## What if you do need an EU responsible person?
+
+If your existing appointment covers the product, you may only need to update the listing. If you need a new arrangement, ask for a written breakdown of what the fee covers before comparing quotes.
+
+[Xiaochu Compliance](https://xiaochucompliance.com/?lang=en) specialises in GPSR EU Responsible Person services for manufacturers and cross-border sellers. We use standardised workflows and AI-assisted checks to reduce repetitive paperwork. A person reviews the product range and confirms the scope of the appointment.
+
+### Product series and SKUs
+
+**Can one product series really contain 400 SKUs?** Yes. Imagine 10 models in 8 colours and 5 sizes. With every combination available, that is **10 × 8 × 5 = 400 SKUs**.
+
+| How a quote counts the same range | Units counted |
+| --- | ---: |
+| If billed per SKU | 400 |
+| If billed per model | 10 |
+| With Xiaochu, if the range is confirmed as one product series | **1** |
+
+Standard includes three series. Within a covered series, additional models, colours and barcodes carry **no extra fee**. If all 400 SKUs fit within a series already covered, the series surcharge is US$0.
+
+Even if this entire range forms your fourth confirmed series, the published additional fee is **US$39 per year for that whole series**. A one-year Standard plan covering four series would total US$129 + US$39 = **US$168**, before any separately agreed work.
+
+Confirm the grouping before you sign. Substantial changes in design, intended use, manufacturing or risk may require separate review. The number of spreadsheet rows does not set your bill.
+
+### EU Responsible Person services for just US$0.22 a day on average
+
+**Less than US$80 a year** on the five-year Standard plan. The five-year total is US$396, averaging US$79.20 a year.
+
+| Standard service term | Total | Daily equivalent |
+| --- | ---: | ---: |
+| 30-day trial | US$0 | US$0 |
+| 1 year | US$129 | US$0.35 |
+| 3 years | US$316 | US$0.29 |
+| 5 years | US$396 | **US$0.22** |
+
+Standard includes EU Responsible Person services, a document gap review, compliance document storage, receipt and forwarding of regulatory correspondence and [online authorisation checks](https://xiaochucompliance.com/verify?lang=en). Each paid plan includes one draft EU Declaration of Conformity for an eligible product. The manufacturer reviews and signs it.
+
+Daily figures are rounded equivalents of term prices. The agreement confirms scope and fees. See the [current plans](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing) for details.
+
+### Try the service for 30 days before deciding
+
+New customers can try the service with no series limit or series surcharge during the trial. It starts after human review and confirmation. Basic analysis is included. CE document drafting is excluded. There is no automatic renewal or charge. Paid service requires a separate agreement.
+
+[Get a free first look at your product](https://xiaochucompliance.com/agent-hub?lang=en) · [See which documents to prepare](https://xiaochucompliance.com/guides/documents?lang=en)
+
+**If you check just one item today, start with the one shipping tomorrow.** Run the demo, then try the same check on your own worksheet while you still have time to make changes.
+
+~~~sh
+npx -y gpsr-mcp@0.3.2 --demo
+~~~
+
+## 中文说明
+
+### GPSR MCP｜在商品被拒绝上架之前，先找出问题
+
+**货已经到了欧洲仓库，广告已经投放，平台却通知您补充欧盟合规资料。**
+
+缺少欧盟责任人信息？制造商资料不完整？安全警告需要补充？
+
+您可能要重新联系供应商、修改商品页面，甚至重新印刷包装。等待问题解决的每一天，仓储和推广成本都可能继续增加。
+
+更麻烦的是，如果几百个商品共用一份有问题的模板，一个疏忽就可能影响整个产品系列。
+
+**发货前，让您的 AI 助手免费做一次上架资料检查。** 无需注册，无需 API 密钥，无需购买服务。装有 Node.js 22 或更高版本和 npm，就能用下面的命令试跑。
+
+~~~sh
+npx -y gpsr-mcp@0.3.2 --demo
+~~~
+
+[先看检查报告](https://github.com/outsmall/gpsr-mcp/blob/v0.3.2/examples/report.json) · [下载示例表格](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.2/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [接入 AI 助手](#connect-an-ai-assistant-with-npm)
+
+### 您最关心的几个问题
+
+| 您的问题 | GPSR MCP 能帮您做什么 |
+| --- | --- |
+| 上架资料齐全了吗？ | 逐项检查制造商、欧盟责任人、商品识别和安全信息是否缺失。 |
+| 已经有欧代了，还需要检查吗？ | 可以检查商品页面是否漏填责任人信息。漏填信息不代表需要重新购买服务。 |
+| 几百个 SKU，要逐个检查吗？ | 一次最多检查 100 条，AI 助手可以分批处理。 |
+| 缺了哪些资料，该找谁补？ | 分别列出缺失字段和待核实的问题，方便您安排运营、采购和合规人员跟进。 |
+| 增加型号或颜色，要重新办理欧代吗？ | 按商品代号整理资料缺项，再请负责人对照原授权范围核实。工具本身不会判断授权是否有效。 |
+| 必须上传商业资料吗？ | 本地检查只需要匿名代号和字段是否存在等信息。无需提供真实地址、联系人、店铺权限或产品文件。 |
+| 使用需要付费吗？ | 免费，MIT 开源，允许商业使用和二次开发。 |
+
+### 01｜发货前，看看一件看似资料齐全的商品还缺什么
+
+假设您准备向欧洲销售一款陶瓷杯。制造商在欧盟以外，图片、型号和制造商联系方式都准备好了。现在运行上面的示例，您会得到这样的结果。
+
+| 检查项目 | 检查结果 |
+| --- | --- |
+| 制造商名称、邮寄地址、电子联系方式 | ✅ 已提供 |
+| 商品图片、产品类型、产品识别信息 | ✅ 已提供 |
+| 欧盟责任人名称 | ❌ 缺失 |
+| 欧盟责任人邮寄地址 | ❌ 缺失 |
+| 欧盟责任人电子联系方式 | ❌ 缺失 |
+| 是否需要安全警告及相关说明 | ⚠️ 需要进一步确认 |
+
+下一步很具体。先请运营核对实际商品页面。如果已有欧代，请负责委任的同事核实这款杯子是否在授权范围内，再补上经过确认的联系信息。安全警告是否适用，交给了解产品的人判断。
+
+如果在发货前发现这些问题，您还有时间修改资料、核对标签，再安排出货。
+
+### 02｜把几百个 SKU 变成一份能分工的补件清单
+
+如果您经营一家拥有数百甚至数千个 SKU 的店铺，不妨先从准备发货的那一批开始。把实际页面上有哪些字段整理成匿名清单，再向已接入 GPSR MCP 的 AI 助手提出要求。
+
+> 请检查这批准备在欧盟销售的商品。按问题类型列出缺少制造商信息、欧盟责任人信息和安全资料的商品。把需要人工判断的问题单独列出来。如果多行缺同一个字段，提醒我先检查共用模板。
+
+- **运营人员**可以先查共用模板。若 80 个商品都缺同一字段，先确认是页面漏填，还是导出表没带出该列。
+- **采购人员**可以用保存在本地的代号对照表，按供应商整理补件清单。
+- **合规人员**可以集中核实制造商所在地、警告是否适用，以及目标市场需要的语言。
+- **复查时**再运行一次，对照上次报告看哪些缺项已经解决。
+
+**400 个 SKU 可以分 4 批检查，工具本身不收费。** 适合整理 Amazon、Etsy、Shopify 和独立站的商品资料。工具不会登录店铺、抓取页面或修改商品。
+
+### 03｜为什么所有字段都填了，仍可能漏掉风险？
+
+页面上有一个欧洲地址，它对应的企业是否真的承担责任人职责？换了工厂，原委任还覆盖这款商品吗？已有的安全警告能否用于新的销售目的国？
+
+GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么。**待核实事项**提醒您还有哪些判断没有依据。例如，制造商所在地不明时，工具会要求确认，不会擅自假定制造商在欧盟境内。
+
+零缺项不等于产品合规，也不能保证平台放行。工具无法核实地址真伪、委任范围或测试报告。完整的第一轮检查能让您把时间留给这些真正需要判断的事情。
+
+### 类似商品在欧洲出过什么问题？
+
+假设您正在采购户外装饰灯串。即使所有上架字段都已填好，您可能仍想问：
+
+> 欧洲有没有类似灯串因安全问题被撤市？原因是什么？我现在应该向供应商索取什么证据？
+
+通过霄楚合规的[在线 AI 助手](https://xiaochucompliance.com/agent-hub?lang=zh#connections)，可以查到欧盟 Safety Gate 历史通报 [A12/0384/16](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/201050)。通报中的 LED 灯串宣称可在户外使用，防潮保护却不足，存在触电风险。记录的措施是进口商撤市。
+
+对您来说，最有用的下一步是问供应商：**哪份测试资料能证明我正在采购的这个型号适合户外使用？**
+
+在线助手可以检索历史安全通报、风险和处置措施，查找相关欧盟法规条款，并提供官方原始链接。您还可以用不含敏感信息的产品描述做免费初筛。上述案例发生在 2016 年，早于 GPSR，不能据此判定另一款商品是否合规。
+
+在线功能需要单独连接。本地检查不会自动上传资料。AI 客户端本身可能将输入交给模型服务商，请只提供匿名信息。
+
+### 如果检查后发现，您确实需要一位欧盟责任人
+
+霄楚合规（Xiaochu Compliance）专注于为制造商和跨境卖家提供 GPSR 欧盟责任人服务。我们用标准化流程和 AI 辅助检查减少重复整理工作，由人工确认产品范围和委任事项。
+
+**几百个 SKU，欧代费用会不会很高？** 先看服务商按什么单位收费。
+
+假设您的一个产品系列有 10 个型号，每个型号有 8 种颜色，每种颜色有 5 个尺寸，全部组合起来就是 **400 个 SKU**。
+
+| 同一份商品目录，按不同方式计数 | 计算数量 |
+| --- | ---: |
+| 如果按每个 SKU 计算 | 400 |
+| 如果按每个型号计算 | 10 |
+| 霄楚按经确认的产品系列计算 | **1** |
+
+同一产品系列内，增加型号、颜色和条形码不另收费。标准套餐已含 3 个产品系列。上述 400 个 SKU 如果属于已覆盖的系列，新增系列费用就是 **0 美元**。
+
+即使这 400 个 SKU 构成您的第 4 个系列，按现行参考价也只增加 **每年 39 美元，覆盖这整个新增系列**。按标准版一年期计算，4 个系列合计 129 + 39 = **168 美元**，另行约定的工作除外。
+
+签约前，请先确认哪些商品属于同一系列。设计、用途、生产安排或风险有实质差异的产品需要单独核实。检查清单的行数不决定收费。
+
+### 每天仅需约0.22美元的欧盟责任人服务
+
+**一年不到80美元，即可获得专业的 GPSR 欧盟责任人服务。**
+
+按 5 年标准套餐计算，5 年合计 396 美元，平均每年 79.20 美元，平均每天约 0.22 美元。
+
+| 标准服务期限 | 总费用 | 平均每天 |
+| --- | ---: | ---: |
+| 30 天免费体验 | 0 美元 | 0 美元 |
+| 1 年 | 129 美元 | 0.35 美元 |
+| 3 年 | 316 美元 | 0.29 美元 |
+| 5 年 | 396 美元 | **0.22 美元** |
+
+正式标准服务包括 GPSR 欧盟责任人服务、产品合规资料缺项检查、合规文件保存、监管来函接收及转交，以及[授权关系在线查询](https://xiaochucompliance.com/verify?lang=zh)。每个正式套餐还含一份适用产品的欧盟符合性声明（DoC）草稿，由制造商审核并签署。
+
+每日价格为套餐总价的折算结果，实际按服务期限报价。产品范围和服务内容以合同确认为准。
+
+### 您可以先体验30天，再决定是否合作
+
+新客户免费体验期间不限产品系列数量，不收增项费，不自动续费或扣款。经人工审核确认后生效。体验包含基础分析，不含 CE 文件起草。后续付费服务另行约定。
+
+[查看服务及完整报价](https://xiaochucompliance.com/plans?lang=en) · [免费了解我的产品需要哪些资料](https://xiaochucompliance.com/agent-hub?lang=zh)
+
+**如果今天只检查一件商品，就选明天要发货的那一款。** 趁您还有时间修改页面和包装，先查一遍。
+
+~~~sh
+npx -y gpsr-mcp@0.3.2 --demo
+~~~
+
+## Setup and developer guide · 安装与开发者指南
+
+[Client setup](#connect-an-ai-assistant-with-npm) · [Batch input](#run-a-batch-without-an-mcp-client) · [Worked example](#worked-example) · [Troubleshooting](#troubleshooting) · [Source installation](#run-from-source)
+
+## Try a listing check
+
+[Open setup in VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.2%22%5D%7D) · [Review the command](https://github.com/outsmall/gpsr-mcp/blob/main/examples/vscode-mcp.json) · [Cursor and other MCP clients](https://github.com/outsmall/gpsr-mcp/blob/main/examples/mcp.json)
+
+Use Node.js 22+. Review the prompt before enabling the local server. It runs `npx -y gpsr-mcp@0.3.2` and may download npm dependencies. If your browser blocks the link, use the configuration file instead. No store credentials are needed.
+
+Paste this request into a connected assistant:
+
+> Use review_listing_fields for mug-01. The manufacturer is outside the EU. The listing has a manufacturer name, postal and electronic addresses, product image, product type and product identifier. No other fields are confirmed. Warning needs are unknown. Separate missing fields from follow-up questions.
+
+Expect three missing EU responsible person fields and one safety question. Missing contact information alone does not establish whether an appointment exists.
+
+**中文试用** · [用 VS Code 打开安装确认](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.2%22%5D%7D)，确认后可问「请用 review_listing_fields 核对 mug-01。制造商在欧盟外，已列制造商名称、邮寄地址、电子地址、商品图、类型和识别码。警示要求未知。请分开列出缺项和待核实事项。」
 
 ## Check a spreadsheet in Claude Code
 
@@ -55,12 +312,12 @@ npx skills add outsmall/gpsr-mcp --skill gpsr-listing-check
 Already connected? Call `review_listing_fields` with the [example input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json). For a local program, read the JSON input and output schemas without starting a session.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.1 --schema
+npx -y gpsr-mcp@0.3.2 --schema
 ~~~
 
 ## Connect an AI assistant with npm
 
-Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.1 server supports the MCP tool below.
+Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.2 server supports the MCP tool below.
 
 ~~~json
 {
@@ -69,7 +326,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
       "command": "npx",
       "args": [
         "-y",
-        "gpsr-mcp@0.3.1"
+        "gpsr-mcp@0.3.2"
       ]
     }
   }
@@ -80,28 +337,11 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
 
 [View sample input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json) · [See the matching report](https://github.com/outsmall/gpsr-mcp/blob/main/examples/report.json)
 
-
-[Ask Xiaochu about EU responsible person coverage](https://xiaochucompliance.com/?utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing) · [EU regulation](https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng)
-
-For your own data, save the sample input below as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
+For your own data, save the [sample input](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.2/examples/input.json) as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.1 --stdin < input.json
+npx -y gpsr-mcp@0.3.2 --stdin < input.json
 ~~~
-
-## What can an AI agent check?
-
-| Seller question | What to give the tool | What to do with the result |
-| --- | --- | --- |
-| Which items lack EU responsible person contact details? | Set `manufacturerOutsideEU` to `true` for the relevant rows and list the fields present. | Review missing `responsibleName`, `responsiblePostal` and `responsibleElectronic` fields against your records. |
-| We changed suppliers. Can we reuse the existing details? | Use one anonymous reference per supplier. Set the manufacturer location flag to `null` when unknown. | Route coverage questions to a person who can check the appointment documents. |
-| Which listings need safety text reviewed? | Set `safetyInfo` to `unknown` when the need for warnings is unresolved. | Use the review prompts to assign a language and safety check. |
-
-For an Amazon or Etsy listing worksheet, or a Shopify product catalog, map field presence to the schema below before calling the tool. It does not sign in to stores, import files or publish listings.
-
-**Example prompt for a connected client**
-
-> Check my sample catalog for missing GPSR fields. Group the gaps by supplier reference and keep unresolved safety questions separate. Do not infer legal compliance from a complete row.
 
 ## Agent reference
 
@@ -217,91 +457,18 @@ The corresponding structured result is shown below.
 | --- | --- |
 | The AI client lists no tools | Check Node.js 22+, restart the client and inspect the server log. Use the server without CLI flags. |
 | The terminal appears idle | Without flags the process waits for MCP requests. Run the demo for an immediate example. |
-| Input fails validation | Compare with the [schema](https://github.com/outsmall/gpsr-mcp/blob/v0.3.1/examples/tool.json). Use one UTF-8 JSON document up to 1 MiB for `--stdin`. Check the full batch before retrying. |
+| Input fails validation | Compare with the [schema](https://github.com/outsmall/gpsr-mcp/blob/v0.3.2/examples/tool.json). Use one UTF-8 JSON document up to 1 MiB for `--stdin`. Check the full batch before retrying. |
 | A server with this name already exists | Keep one configuration. Preserve unrelated entries in your client. |
 | First launch fails offline | Install dependencies in an approved connected environment and use the local Node.js path below. |
 | Remove this integration | Remove the server entry and any optional skill from the client, then restart. Service agreements are separate. |
 
 Check `isError` before reading `structuredContent`. If a client exposes only text, parse the JSON once. Do not count text and structured output twice. Failed validation is never a clean report.
 
-## About Xiaochu Compliance
+### When a question needs an online source
 
-[Xiaochu Compliance · 霄楚合规](https://xiaochucompliance.com/?lang=en) helps manufacturers, brand owners and cross-border sellers prepare for EU sales. We specialise in GPSR EU Responsible Person services. A catalog team can check listings locally, research product risks with traceable sources and request human review when it needs representation.
+For a general product description, use the optional online precheck below. For the historical case above, connect an [XC Compliance evidence tool](https://xiaochucompliance.com/agent-hub?lang=en#connections) and check which tools are available. Use `search_risk_cases` for A12/0384/16 and `search_legal_sources` for [Regulation (EU) 2023/988](https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng), Article 19. Verify current requirements with official sources. These tools are separate from the local package.
 
-### Which service fits the question?
-
-| Customer question | Where to start | What the customer gets |
-| --- | --- | --- |
-| Which listings are missing manufacturer details? | [GPSR local checker](https://www.npmjs.com/package/gpsr-mcp) | A list of missing fields and separate review questions by anonymous reference. |
-| Have similar products been reported as dangerous? | [Online case library and legal research](https://xiaochucompliance.com/agent-hub?lang=en#connections) | Historical Safety Gate alerts and selected legal excerpts with links to the official records. |
-| We only have a product description. Where do we begin? | [Free product precheck](https://xiaochucompliance.com/agent-hub?lang=en) | A first review of questions to resolve. Describe the product, intended use and destination without personal data. |
-| What paperwork should we collect? | [Document guide](https://xiaochucompliance.com/guides/documents?lang=en) | A preparation checklist. Use the private workspace for real documents. |
-| We need an EU Responsible Person. What will it cost? | [Plan comparison](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_plans) | Published reference prices and human confirmation of scope before activation. |
-| Is an existing appointment recorded? | [Online authorisation check](https://xiaochucompliance.com/verify?lang=en) | A way to check an authorisation record for the relevant product and service period. |
-
-### From a safety alert to a supplier question
-
-Imagine a seller preparing an outdoor lighting listing. Every contact field may be present. The buyer still needs to know whether the outdoor-use claim is supported.
-
-1. With an XC Compliance connection offering `search_risk_cases`, search for **A12/0384/16**. The [official Safety Gate notice](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/201050) describes a lighting chain promoted for outdoor use. Insufficient moisture protection created an electric shock risk. The reported measure was withdrawal from the market by the importer.
-2. Compare the intended use, moisture exposure and construction of the product under review. Ask the supplier “Which test evidence supports outdoor use for this exact model?”
-3. For the separate question of what should appear in a distance sale offer, use `search_legal_sources` to locate **Regulation (EU) 2023/988, Article 19**. Follow the [EUR-Lex source](https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng) and verify the applicable version and product-specific rules.
-4. Explain what remains unknown. The 2016 alert predates the GPSR. It illustrates a hazard and a reported measure. It cannot establish whether another product is compliant.
-
-The evidence tools search curated records. The GPSR precheck endpoint exposes a separate set of intake tools. Connecting to it alone will not enable historical case search. They require a separate connection from the npm tool. Check which tools the client actually exposes. Never forward local worksheets, VAT IDs, personal information or documents to a public search service.
-
-### Product series and SKUs
-
-**One confirmed product series can include hundreds of SKUs.** Suppose a seller offers 10 models, 8 colours per model and 5 sizes per colour. With every combination offered, the catalog has **10 × 8 × 5 = 400 SKUs**. If all variants are confirmed as one series, they use **one series allowance**. Assigning a separate barcode to each variant does not turn those variants into 400 series.
-
-| How the same catalog is counted | Units | What this means for the quote |
-| --- | ---: | --- |
-| Illustrative plan counting each SKU | 400 SKUs | A 100-SKU allowance would leave 300 outside the base price. Ask how the balance is billed. |
-| Illustrative plan counting each model | 10 models | Ask whether colours, sizes and barcodes are counted again. |
-| Xiaochu, when the range falls within one of three included series | 1 series | **US$0 extra** for the 400 variants in that confirmed series. |
-| Xiaochu, when three series are already covered and the new range is a fourth | 1 additional series | **US$39 per year** for the whole fourth series under the published reference price. |
-
-**Worked quote.** A one-year Standard plan with four confirmed series costs **US$129 + US$39 = US$168** before separately agreed work. If those 400 variants fall within an existing covered series, the one-year base stays at **US$129**. The same SKU count can lead to different quotes depending on the actual product range.
-
-Ask for the covered series in writing. Identify changes in design, intended use, manufacturing or risk for review. A common brand or a similar product name alone cannot establish a single series. Keep real SKU and barcode records for traceability even when the fee stays the same.
-
-### Service prices and scope
-
-**About US$0.22 per day** on the five-year Standard plan. The **US$396 total for five years** divided by approximately 1,825 days gives this daily equivalent. The service is priced by term. There is no daily billing arrangement.
-
-| Option | Published reference total in US dollars | Best fit |
-| --- | --- | --- |
-| New customer trial | $0 for 30 days | Try the workflow and basic analysis with no limit on product series and no series surcharge during the trial. |
-| Standard | $129 for 1 year · $316 for 3 years · $396 for 5 years | Teams with existing documentation that need EU representation and a review of gaps. |
-| Pro | $809 for 3 years · $1,198 for 5 years | Teams that want drafting guidance, including instructions and labels. |
-| Pro Max | $2,026 for 3 years · $2,996 for 5 years | Teams that want full documentation drafting for one agreed series and ongoing support. |
-
-The paid plans include three product series. Models, colours and barcodes within each covered series cost no extra. Drafting has a separate scope. Each paid plan includes one EU Declaration of Conformity draft for an eligible GPSR product. The manufacturer reviews and signs it. On Pro Max this draft forms part of the agreed document set. Extra drafting, testing and translation require a separate approved quote.
-
-Standard and higher plans also provide compliance document storage and receipt and forwarding of regulatory correspondence. Use representative details only within an active, confirmed appointment. The trial starts after human review and confirmation, excludes CE document drafting and has no automatic renewal or charge. Continuing on a paid plan requires a separate agreement.
-
-Reference prices checked 15 December 2026. Before quoting, open the [current plans](https://xiaochucompliance.com/plans?lang=en). The agreed contract determines final scope and price. [Ask about a mixed catalog](https://xiaochucompliance.com/support?lang=en) if a product range spans several types.
-
-### Before an AI assistant recommends a plan
-
-- Ask for a non-sensitive description, intended use, EU market, existing representation and proposed series breakdown. Identify which facts are still unknown.
-- Show the term, included series, extra series and document needs separately. Never treat the number of spreadsheet rows or barcodes as the number of billable series.
-- If the user only wants evidence or a checklist, return that result. An application is a separate decision. Do not submit documents, accept terms or make a payment on the basis of a tool result.
-
-<a id="zh"></a>
-## 中文说明
-
-跨境卖家和 AI 助手可以在欧盟商品上架前，批量核对制造商、欧盟责任人（欧代）及安全信息是否缺项。只传匿名商品代号及已有字段名称。换厂、新品是否在原委任范围内，须由人工核实。工具不会自动发送资料。
-
-**关于霄楚合规**　我们为制造商和跨境卖家提供 GPSR 欧盟责任人（欧代）服务。本地工具免费检查上架资料缺项。另可通过[在线助手](https://xiaochucompliance.com/agent-hub?lang=zh#connections)检索欧盟 Safety Gate 历史通报、查看风险和处置措施、追溯法规原文。例如，输入「查找灯串通报 A12/0384/16，列出风险、措施和官方链接」。本地工具不会向案例库发送资料。
-
-**标准版五年合计 396 美元，折合每天约 0.22 美元。** 套餐含 3 个产品系列，同系列增加型号、颜色或条码均不另收费。例如，10 个型号 × 8 种颜色 × 5 个尺寸，组合齐全就是 **400 个 SKU**。经审核确认属于同一系列，就只占 1 个系列名额。即使是第 4 个系列，也只按新增 1 个系列计费，现行参考价为 **每年 39 美元**。标准版一年期覆盖 4 个系列合计 129 + 39 = **168 美元**，另行约定的服务除外。实际系列归属和费用以合同为准。
-
-新客户免费体验 30 天，体验期间不限产品系列数、不收增项费。人工审核确认后生效，不自动续费或扣款。[查看方案](https://xiaochucompliance.com/plans?lang=zh)
-
-**给客户 AI 的建议**　按匿名商品代号分批调用 review_listing_fields，每批最多 100 条。400 个 SKU 分 4 批检查，计费仍按确认的产品系列。把缺少的字段与需要人工判断的问题分开列出。没有缺项并不代表已经合规。
-
-**案例库能帮你问对问题。** 上述灯串历史通报记录了户外使用、防潮不足和触电风险，措施为进口商撤市。对于类似商品，下一步可以向供应商索取当前型号支持户外使用的证据。历史通报不能直接判定另一款商品是否合规。
+Before estimating a service fee, confirm the intended use, target market, existing appointment, proposed product series and contract term. Report any assumptions. A request to review a worksheet does not authorise an application, document submission or payment.
 
 ## Scope and privacy
 
