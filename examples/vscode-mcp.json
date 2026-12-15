@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "gpsr-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "gpsr-mcp@0.3.0"
+      ]
+    }
+  }
+}

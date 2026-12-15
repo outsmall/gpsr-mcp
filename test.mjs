@@ -20,6 +20,7 @@ try {
     args:[fileURLToPath(new URL('./server.mjs',import.meta.url))]}));
   const list=await client.listTools();
   assert.deepEqual(list.tools.map(t=>t.name),[name]);
+  assert.ok(list.tools[0].outputSchema.properties.rowsWithGaps);
   const data=await invoke(input);
   assert.ok(data.rows[0].missing.includes('responsibleName'));
   assert.equal(data.rowsWithGaps,1);

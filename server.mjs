@@ -8,8 +8,8 @@ const basic = ['manufacturerName','manufacturerPostal','manufacturerElectronic',
 const responsible = ['responsibleName','responsiblePostal','responsibleElectronic'];
 const item = z.strictObject({
   ref: z.string().regex(/^[A-Za-z0-9_-]{1,40}$/),
-  manufacturerOutsideEU: z.boolean().nullable(),
-  provided: z.array(z.enum([...basic,...responsible,'safetyInformation'])).max(20),
+  manufacturerOutsideEU: z.boolean().nullable().describe('True for a manufacturer established outside the EU. Use null if unknown.'),
+  provided: z.array(z.enum([...basic,...responsible,'safetyInformation'])).max(20).describe('List only names of fields actually present. No contact details.'),
   safetyInfo: z.enum(['needed','reviewed_not_needed','unknown'])
 });
 const schema = { items: z.array(item).min(1).max(100) };
@@ -29,8 +29,18 @@ function run({items}) {
     source:'https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng'};
 }
 
+const outputSchema = {
+  rows:z.array(z.object({row:z.number().int(),ref:z.string(),missing:z.array(z.string()),review:z.array(z.string())})),
+  rowsWithGaps:z.number().int(),note:z.string(),source:z.string()
+};
 const mode = process.argv[2];
-if (mode === '--demo' || mode === '--stdin') {
+if (mode === '--schema') {
+  console.log(JSON.stringify({
+    name:'review_listing_fields', description:'Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields and human review prompts, never a legal verdict.',
+    inputSchema:z.toJSONSchema(z.strictObject(schema)),
+    outputSchema:z.toJSONSchema(z.object(outputSchema))
+  },null,2));
+} else if (mode === '--demo' || mode === '--stdin') {
   try {
     let input = {"items":[{"ref":"mug-01","manufacturerOutsideEU":true,"provided":["manufacturerName","manufacturerPostal","manufacturerElectronic","productImage","productType","productIdentifier"],"safetyInfo":"unknown"}]};
     if (mode === '--stdin') {
@@ -49,14 +59,14 @@ if (mode === '--demo' || mode === '--stdin') {
     process.exitCode = 1;
   }
 } else if (mode) {
-  console.error('Use --demo, --stdin or no arguments for MCP stdio.');
+  console.error('Use --schema, --demo, --stdin or no arguments for MCP stdio.');
   process.exitCode = 1;
 } else {
-const server = new McpServer({name:'gpsr-mcp',version:'0.2.0'});
+const server = new McpServer({name:'gpsr-mcp',version:'0.3.0'});
 server.registerTool('review_listing_fields', {
   title:'GPSR listing worksheet',
-  description:'Local MCP tool for spotting missing product listing data before human EU GPSR review. No legal determinations or online verification.',
-  inputSchema:schema,
+  description:'Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields and human review prompts, never a legal verdict.',
+  inputSchema:schema, outputSchema,
   annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}
 }, async args => {
   const data = run(args);

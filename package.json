@@ -1,6 +1,6 @@
 {
   "name": "gpsr-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "GPSR MCP server and local CLI to find missing EU responsible person, manufacturer and safety fields in product listings.",
   "author": "Xiaochu Compliance",
   "license": "UNLICENSED",
@@ -16,12 +16,14 @@
     "gpsr-mcp": "server.mjs"
   },
   "scripts": {
-    "test": "node test.mjs && node server.mjs --demo"
+    "test": "node test.mjs && node server.mjs --demo && node server.mjs --schema"
   },
   "files": [
     "server.mjs",
     "test.mjs",
-    "README.md"
+    "README.md",
+    "skills",
+    "examples"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -42,7 +44,13 @@
     "ecommerce",
     "product-listing",
     "catalog",
-    "欧代"
+    "欧代",
+    "gpsr-listing-check",
+    "agent-skills",
+    "review_listing_fields",
+    "gpsr-compliance",
+    "responsible-person",
+    "listing-audit"
   ],
   "homepage": "https://github.com/outsmall/gpsr-mcp#readme"
 }

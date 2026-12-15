@@ -4,9 +4,27 @@ Check a product catalog for missing **manufacturer, EU responsible person and sa
 
 [npm package](https://www.npmjs.com/package/gpsr-mcp) · [Source installation](#run-from-source) · [中文说明](#zh)
 
+## Give an agent a task
+
+> Audit these EU listings. Show which SKUs lack EU responsible person details. List unresolved warning and language questions separately.
+
+[Sample report](https://github.com/outsmall/gpsr-mcp/blob/main/examples/report.json) · [Tool schema](https://github.com/outsmall/gpsr-mcp/blob/main/examples/tool.json) · [VS Code configuration](https://github.com/outsmall/gpsr-mcp/blob/main/examples/vscode-mcp.json) · [MCP configuration](https://github.com/outsmall/gpsr-mcp/blob/main/examples/mcp.json)
+
+**Agent skill** · [Review the instructions](https://github.com/outsmall/gpsr-mcp/blob/main/skills/gpsr-listing-check/SKILL.md) before installing in a compatible client. Choose only the agents you intend to configure.
+
+~~~sh
+npx skills add outsmall/gpsr-mcp --skill gpsr-listing-check
+~~~
+
+Already connected? Call `review_listing_fields` with the [example input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json). For a local program, read the JSON input and output schemas without starting a session.
+
+~~~sh
+npx -y gpsr-mcp@0.3.0 --schema
+~~~
+
 ## Connect an AI assistant with npm
 
-Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.2.0 server supports the MCP tool below.
+Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.0 server supports the MCP tool below.
 
 ~~~json
 {
@@ -15,7 +33,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
       "command": "npx",
       "args": [
         "-y",
-        "gpsr-mcp@0.2.0"
+        "gpsr-mcp@0.3.0"
       ]
     }
   }
@@ -29,7 +47,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
 To try the built-in demo on your computer, run the following.
 
 ~~~sh
-npx -y gpsr-mcp@0.2.0 --demo
+npx -y gpsr-mcp@0.3.0 --demo
 ~~~
 
 **What to look for** — The sample mug has all six basic fields. The report flags three missing EU responsible person fields and a separate question about warnings. Confirm an existing appointment before seeking a new one.
@@ -39,7 +57,7 @@ npx -y gpsr-mcp@0.2.0 --demo
 For your own data, save the sample input below as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
 
 ~~~sh
-npx -y gpsr-mcp@0.2.0 --stdin < input.json
+npx -y gpsr-mcp@0.3.0 --stdin < input.json
 ~~~
 
 ## What can an AI agent check?

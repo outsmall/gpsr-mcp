@@ -1,0 +1,129 @@
+{
+  "name": "review_listing_fields",
+  "description": "Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields and human review prompts, never a legal verdict.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "items": {
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,40}$"
+            },
+            "manufacturerOutsideEU": {
+              "description": "True for a manufacturer established outside the EU. Use null if unknown.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "provided": {
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "manufacturerName",
+                  "manufacturerPostal",
+                  "manufacturerElectronic",
+                  "productImage",
+                  "productType",
+                  "productIdentifier",
+                  "responsibleName",
+                  "responsiblePostal",
+                  "responsibleElectronic",
+                  "safetyInformation"
+                ]
+              },
+              "description": "List only names of fields actually present. No contact details."
+            },
+            "safetyInfo": {
+              "type": "string",
+              "enum": [
+                "needed",
+                "reviewed_not_needed",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "manufacturerOutsideEU",
+            "provided",
+            "safetyInfo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "row": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "ref": {
+              "type": "string"
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "row",
+            "ref",
+            "missing",
+            "review"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "rowsWithGaps": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "note": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rows",
+      "rowsWithGaps",
+      "note",
+      "source"
+    ],
+    "additionalProperties": false
+  }
+}
