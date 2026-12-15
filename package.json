@@ -1,0 +1,30 @@
+{
+  "name": "gpsr-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP tool for spotting missing product listing data before human EU GPSR review.",
+  "author": "Xiaochu Compliance",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/outsmall/gpsr-mcp.git"
+  },
+  "bin": {
+    "gpsr-mcp": "server.mjs"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "test.mjs",
+    "README.md"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
