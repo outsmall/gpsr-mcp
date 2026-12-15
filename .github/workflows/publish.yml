@@ -22,7 +22,9 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
-      - run: npm publish --dry-run --ignore-scripts --access public
+      - run: npm pack --dry-run --ignore-scripts
+      - if: github.event_name == 'release' && !github.event.release.prerelease
+        run: npm publish --dry-run --ignore-scripts --access public
   publish:
     if: github.event_name == 'release' && !github.event.release.prerelease && github.repository == 'outsmall/gpsr-mcp'
     needs: test
