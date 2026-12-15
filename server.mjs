@@ -29,7 +29,30 @@ function run({items}) {
     source:'https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng'};
 }
 
-const server = new McpServer({name:'gpsr-mcp',version:'0.1.0'});
+const mode = process.argv[2];
+if (mode === '--demo' || mode === '--stdin') {
+  try {
+    let input = {"items":[{"ref":"mug-01","manufacturerOutsideEU":true,"provided":["manufacturerName","manufacturerPostal","manufacturerElectronic","productImage","productType","productIdentifier"],"safetyInfo":"unknown"}]};
+    if (mode === '--stdin') {
+      const chunks = [];
+      let length = 0;
+      for await (const chunk of process.stdin) {
+        length += chunk.length;
+        if (length > 1024 * 1024) throw Error();
+        chunks.push(chunk);
+      }
+      input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    }
+    console.log(JSON.stringify(run(z.strictObject(schema).parse(input)), null, 2));
+  } catch {
+    console.error('Invalid input. Check the README schema, 1–100 row limit and 1 MiB size limit.');
+    process.exitCode = 1;
+  }
+} else if (mode) {
+  console.error('Use --demo, --stdin or no arguments for MCP stdio.');
+  process.exitCode = 1;
+} else {
+const server = new McpServer({name:'gpsr-mcp',version:'0.2.0'});
 server.registerTool('review_listing_fields', {
   title:'GPSR listing worksheet',
   description:'Local MCP tool for spotting missing product listing data before human EU GPSR review. No legal determinations or online verification.',
@@ -40,3 +63,4 @@ server.registerTool('review_listing_fields', {
   return {content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data};
 });
 await server.connect(new StdioServerTransport());
+}

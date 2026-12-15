@@ -2,7 +2,43 @@
 
 Check a product catalog for missing **manufacturer, EU responsible person and safety information** before a human reviews an online offer under the General Product Safety Regulation (GPSR). The local Node.js server exposes one Model Context Protocol (MCP) tool, `review_listing_fields`, over stdio. It accepts 1–100 rows per call.
 
-[Download v0.1.0](https://github.com/outsmall/gpsr-mcp/releases/tag/v0.1.0) · [Install from source](#run-from-source) · [Client configuration](#connect-a-local-client) · [中文说明](#zh)
+[npm package](https://www.npmjs.com/package/gpsr-mcp) · [Source installation](#run-from-source) · [中文说明](#zh)
+
+## Connect an AI assistant with npm
+
+Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.1.0 server supports the MCP tool below.
+
+~~~json
+{
+  "mcpServers": {
+    "gpsr-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "gpsr-mcp@0.1.0"
+      ]
+    }
+  }
+}
+~~~
+
+## Try a sample without an MCP client
+
+With v0.2.0 or later, run the following. For an unreleased checkout, run the source installation below and use `node server.mjs --demo`.
+
+~~~sh
+npx -y gpsr-mcp@0.2.0 --demo
+~~~
+
+**What to look for** — The sample mug has all six basic fields. The report flags three missing EU responsible person fields and a separate question about warnings. Confirm an existing appointment before seeking a new one.
+
+[Ask Xiaochu about EU responsible person coverage](https://xiaochucompliance.com/?utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing) · [EU regulation](https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng)
+
+For your own data, save the sample input below as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
+
+~~~sh
+npx -y gpsr-mcp@0.2.0 --stdin < input.json
+~~~
 
 ## What can an AI agent check?
 
