@@ -1,0 +1,22 @@
+{
+  "name": "gpsr",
+  "description": "Check EU product listing worksheets for missing manufacturer, EU responsible person and safety fields using the local gpsr-mcp server.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Xiaochu Compliance",
+    "url": "https://xiaochucompliance.com/"
+  },
+  "repository": "https://github.com/outsmall/gpsr-mcp",
+  "keywords": [
+    "gpsr",
+    "product-safety",
+    "eu-responsible-person",
+    "ecommerce",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}

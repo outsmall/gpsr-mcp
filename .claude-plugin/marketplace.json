@@ -1,0 +1,17 @@
+{
+  "name": "xiaochu-gpsr",
+  "owner": {
+    "name": "Xiaochu Compliance",
+    "url": "https://xiaochucompliance.com/"
+  },
+  "plugins": [
+    {
+      "name": "gpsr",
+      "source": "./plugins/gpsr",
+      "description": "Check EU product listing worksheets for missing manufacturer, EU responsible person and safety fields using the local gpsr-mcp server."
+    }
+  ],
+  "metadata": {
+    "description": "Local EU listing worksheet checks for e-commerce teams using gpsr-mcp."
+  }
+}

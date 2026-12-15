@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gpsr-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "gpsr-mcp@0.3.0"
+      ]
+    }
+  }
+}

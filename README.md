@@ -4,6 +4,19 @@ Check a product catalog for missing **manufacturer, EU responsible person and sa
 
 [npm package](https://www.npmjs.com/package/gpsr-mcp) · [Source installation](#run-from-source) · [中文说明](#zh)
 
+## Check a spreadsheet in Claude Code
+
+[Open the sample CSV](https://raw.githubusercontent.com/outsmall/gpsr-mcp/main/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Review the plugin](https://github.com/outsmall/gpsr-mcp/tree/main/plugins/gpsr)
+
+Replace the two example rows with anonymous references and field-presence flags. Use 1 for present and 0 for absent. Do not paste names, addresses or raw shop exports. Unknown manufacturer location stays unknown.
+
+~~~sh
+claude plugin marketplace add outsmall/gpsr-mcp
+claude plugin install gpsr@xiaochu-gpsr
+~~~
+
+Restart Claude Code. Ask it to **check the GPSR worksheet and separate missing EU responsible person fields from unresolved safety questions**. The plugin starts the local npm server. Skip manual MCP setup if you choose this route. The AI client may process your inputs remotely.
+
 ## Give an agent a task
 
 > Audit these EU listings. Show which SKUs lack EU responsible person details. List unresolved warning and language questions separately.
