@@ -1,5 +1,6 @@
 name: Test and publish to npm
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   release:
@@ -48,3 +49,37 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
           node -e "const p=require('./package.json'); if(p.name!=='gpsr-mcp'||!/^\d+\.\d+\.\d+$/.test(p.version)||process.env.GITHUB_REF_NAME!=='v'+p.version)process.exit(1)"
       - run: npm publish --access public --provenance --ignore-scripts --registry=https://registry.npmjs.org/
+
+  verify:
+    name: Verify public npm install and MCP calls
+    needs: [test, publish]
+    if: >-
+      always() && !cancelled() && needs.test.result == 'success' &&
+      (needs.publish.result == 'success' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check npm latest, cold npx, tool discovery and synthetic calls
+        shell: bash
+        run: |
+          set -eo pipefail
+          for delay in 0 60 300; do
+            sleep "$delay"
+            if timeout 180s node test.mjs --published; then
+              echo "Cold install and MCP calls passed at $(date -u) for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Public install or MCP check failed at $(date -u)" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "::error::Published package verification failed. Re-run verification only, never republish."
+          exit 1
