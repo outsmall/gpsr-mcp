@@ -317,6 +317,29 @@ npx -y gpsr-mcp@0.3.2 --schema
 
 ## Connect an AI assistant with npm
 
+### Try a sample in Codex CLI · 用 Codex 试查一件商品
+
+With Node.js 22+ and [Codex CLI](https://developers.openai.com/codex/mcp/) installed, run these commands once. This adds a local server to your Codex configuration. The first run may download the package from npm.
+
+已安装 Node.js 22+ 和 Codex CLI 时，运行下列命令添加本地服务并确认配置。首次使用可能从 npm 下载软件包。
+
+~~~sh
+codex mcp add gpsr-mcp -- npx -y gpsr-mcp@0.3.2
+codex mcp list
+~~~
+
+In a new Codex session, try this synthetic listing. No store access or real contact details needed.
+
+> Call review_listing_fields with {"items":[{"ref":"demo","manufacturerOutsideEU":true,"provided":["manufacturerName","manufacturerPostal","manufacturerElectronic","productImage","productType","productIdentifier"],"safetyInfo":"unknown"}]}. Separate missing contact fields from questions for human review.
+
+Expect three missing EU responsible person fields (name, postal address and electronic address) and one open safety information question. Missing fields alone cannot establish whether an appointment exists.
+
+在新会话粘贴上面的示例。预计缺少责任人名称、邮政地址和电子地址，另有一项安全信息待核实。仅凭缺项无法判断是否已有委任。
+
+Remove the configuration with `codex mcp remove gpsr-mcp`. 如需移除配置，运行此命令即可。
+
+### Other local MCP clients · 其他本地客户端
+
 Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.2 server supports the MCP tool below.
 
 ~~~json
