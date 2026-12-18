@@ -1,5 +1,7 @@
 # GPSR MCP · Find missing EU listing details before you ship
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-outsmall-gpsr-mcp-03cbb2ad/badge.svg)](https://www.tensorblock.co/mcp/servers/github-outsmall-gpsr-mcp-03cbb2ad)
+
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
 **Your stock is in a European warehouse. Your ads are running. Then the marketplace asks for the EU responsible person’s contact details.**
