@@ -4,11 +4,13 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 [Open the single-SKU evidence gap report (English)](https://github.com/outsmall/gpsr-mcp/blob/main/examples/sku-evidence-gap-report.md) — a worked example comparing a listing, packaging and test evidence for one fictional SKU.
 
+**Local CSV check · 1–100 listings.** No AI account, MCP client or catalog upload required. Use the anonymous [CSV template](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) with the [converter](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs). The converter accepts this template only. It cannot map arbitrary store exports. [Run the two-row sample](#check-a-csv-locally).
+
 **No MCP setup?** [Try a GPSR example in your browser](https://xiaochucompliance.com/agent-check?lang=en). No account needed for examples.
 
 **Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
-**Which tool fits your question?** [Check a spreadsheet offline](#agent-reference) · [Check one product online or ask about documents, fees and trials](#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
+**Which tool fits your question?** [Check a CSV locally without an AI client](#check-a-csv-locally) · [Check one product online or ask about documents, fees and trials](#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
 
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
@@ -25,6 +27,26 @@ npx -y gpsr-mcp@0.3.4 --demo
 The demo uses a fictional mug. It finds **three missing contact fields and one safety question**. The first run may download dependencies. After installation the check runs locally.
 
 [See a two-product report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/report.json) · [Try the sample spreadsheet](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Set up Claude Code](#check-a-spreadsheet-in-claude-code)
+
+## Check a CSV locally
+
+Save [example.csv](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) and [convert.mjs](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs) together, keeping both names. Review the converter before running it. With Node.js 22+ and npm, open that folder in a terminal. The first run may download the pinned npm package and dependencies.
+
+**PowerShell**
+
+~~~powershell
+Get-Content -Raw .\example.csv | node .\convert.mjs | npx.cmd -y gpsr-mcp@0.3.4 --stdin
+~~~
+
+**macOS or Linux**
+
+~~~sh
+node convert.mjs < example.csv | npx -y gpsr-mcp@0.3.4 --stdin
+~~~
+
+Check the output before using your data. `mug-01` lacks all three EU responsible person contact fields. For `bag-02`, manufacturer location needs confirmation. Both rows need a safety information review.
+
+For your own batch, copy the template to `my-listings.csv`. Keep the original header and a unique anonymous reference per row. Use `1` for a field present in the listing and `0` for a confirmed gap. If an export omits a column, check the listing before assigning a flag. Keep uncertain rows aside. The manufacturer location and safety status columns accept `unknown`. Replace only the input filename in the command. The converter still needs the original `example.csv` beside it.
 
 ## What can I find out before launch?
 
@@ -150,6 +172,8 @@ npx -y gpsr-mcp@0.3.4 --demo
 ## 中文说明
 
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
+
+**本地查 1–100 条商品，无需 AI 账号或 MCP 客户端。** 下载[匿名表格模板](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv)和[转换工具](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs)，保留文件名，放在同一文件夹，按[示例命令](#check-a-csv-locally)试跑。请先把店铺表格整理成模板格式。填 1 表示商品页面已有该信息，填 0 表示已核实缺失。导出表缺列时，请先核实商品页面，暂时无法确认的行留待复核。无需上传店铺原表。
 
 **还没接入 MCP？** [在浏览器里试查示例商品](https://xiaochucompliance.com/agent-check?lang=zh)，查看示例无需注册。
 
