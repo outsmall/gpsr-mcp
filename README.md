@@ -1,5 +1,9 @@
 # GPSR MCP · Find missing EU listing details before you ship
 
+EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline batch product listing audits.
+
+[Open the single-SKU evidence gap report (English)](https://github.com/outsmall/gpsr-mcp/blob/main/examples/sku-evidence-gap-report.md) — a worked example comparing a listing, packaging and test evidence for one fictional SKU.
+
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
 **Your stock is in a European warehouse. Your ads are running. Then the marketplace asks for the EU responsible person’s contact details.**
@@ -9,12 +13,12 @@ Did someone leave the address off the listing? Did your export drop a column? If
 **Run a free check before the shipment leaves your supplier.** No account, API key or store login required. With Node.js 22+ and npm, copy this command into a terminal.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --demo
+npx -y gpsr-mcp@0.3.4 --demo
 ~~~
 
 The demo uses a fictional mug. It finds **three missing contact fields and one safety question**. The first run may download dependencies. After installation the check runs locally.
 
-[See a two-product report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.3/examples/report.json) · [Try the sample spreadsheet](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.3/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Set up Claude Code](#check-a-spreadsheet-in-claude-code)
+[See a two-product report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/report.json) · [Try the sample spreadsheet](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Set up Claude Code](#check-a-spreadsheet-in-claude-code)
 
 ## What can I find out before launch?
 
@@ -130,7 +134,7 @@ New customers can try the service with no series limit or series surcharge durin
 **If you check just one item today, start with the one shipping tomorrow.** Run the demo, then try the same check on your own worksheet while you still have time to make changes.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --demo
+npx -y gpsr-mcp@0.3.4 --demo
 ~~~
 
 ## 中文说明
@@ -148,10 +152,10 @@ npx -y gpsr-mcp@0.3.3 --demo
 **发货前，让您的 AI 助手免费做一次上架资料检查。** 无需注册，无需 API 密钥，无需购买服务。装有 Node.js 22 或更高版本和 npm，就能用下面的命令试跑。
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --demo
+npx -y gpsr-mcp@0.3.4 --demo
 ~~~
 
-[先看检查报告](https://github.com/outsmall/gpsr-mcp/blob/v0.3.3/examples/report.json) · [下载示例表格](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.3/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [接入 AI 助手](#connect-an-ai-assistant-with-npm)
+[先看检查报告](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/report.json) · [下载示例表格](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [接入 AI 助手](#connect-an-ai-assistant-with-npm)
 
 ### 您最关心的几个问题
 
@@ -263,7 +267,7 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 **如果今天只检查一件商品，就选明天要发货的那一款。** 趁您还有时间修改页面和包装，先查一遍。
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --demo
+npx -y gpsr-mcp@0.3.4 --demo
 ~~~
 
 ## Setup and developer guide · 安装与开发者指南
@@ -272,9 +276,9 @@ npx -y gpsr-mcp@0.3.3 --demo
 
 ## Try a listing check
 
-[Open setup in VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.3%22%5D%7D) · [Review the command](https://github.com/outsmall/gpsr-mcp/blob/main/examples/vscode-mcp.json) · [Cursor and other MCP clients](https://github.com/outsmall/gpsr-mcp/blob/main/examples/mcp.json)
+[Open setup in VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.4%22%5D%7D) · [Review the command](https://github.com/outsmall/gpsr-mcp/blob/main/examples/vscode-mcp.json) · [Cursor and other MCP clients](https://github.com/outsmall/gpsr-mcp/blob/main/examples/mcp.json)
 
-Use Node.js 22+. Review the prompt before enabling the local server. It runs `npx -y gpsr-mcp@0.3.3` and may download npm dependencies. If your browser blocks the link, use the configuration file instead. No store credentials are needed.
+Use Node.js 22+. Review the prompt before enabling the local server. It runs `npx -y gpsr-mcp@0.3.4` and may download npm dependencies. If your browser blocks the link, use the configuration file instead. No store credentials are needed.
 
 Paste this request into a connected assistant:
 
@@ -282,7 +286,7 @@ Paste this request into a connected assistant:
 
 Expect three missing EU responsible person fields and one safety question. Missing contact information alone does not establish whether an appointment exists.
 
-**中文试用** · [用 VS Code 打开安装确认](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.3%22%5D%7D)，确认后可问「请用 review_listing_fields 核对 mug-01。制造商在欧盟外，已列制造商名称、邮寄地址、电子地址、商品图、类型和识别码。警示要求未知。请分开列出缺项和待核实事项。」
+**中文试用** · [用 VS Code 打开安装确认](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.3.4%22%5D%7D)，确认后可问「请用 review_listing_fields 核对 mug-01。制造商在欧盟外，已列制造商名称、邮寄地址、电子地址、商品图、类型和识别码。警示要求未知。请分开列出缺项和待核实事项。」
 
 ## Check a spreadsheet in Claude Code
 
@@ -312,7 +316,7 @@ npx skills add outsmall/gpsr-mcp --skill gpsr-listing-check
 Already connected? Call `review_listing_fields` with the [example input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json). For a local program, read the JSON input and output schemas without starting a session.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --schema
+npx -y gpsr-mcp@0.3.4 --schema
 ~~~
 
 ## Connect an AI assistant with npm
@@ -324,7 +328,7 @@ With Node.js 22+ and [Codex CLI](https://developers.openai.com/codex/mcp/) insta
 已安装 Node.js 22+ 和 Codex CLI 时，运行下列命令添加本地服务并确认配置。首次使用可能从 npm 下载软件包。
 
 ~~~sh
-codex mcp add gpsr-mcp -- npx -y gpsr-mcp@0.3.3
+codex mcp add gpsr-mcp -- npx -y gpsr-mcp@0.3.4
 codex mcp list
 ~~~
 
@@ -340,7 +344,7 @@ Remove the configuration with `codex mcp remove gpsr-mcp`. 如需移除配置，
 
 ### Other local MCP clients · 其他本地客户端
 
-Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.3 server supports the MCP tool below.
+Use Node.js 22+ and a client that supports local MCP servers. Merge this entry into your existing configuration. The pinned 0.3.4 server supports the MCP tool below.
 
 ~~~json
 {
@@ -349,7 +353,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
       "command": "npx",
       "args": [
         "-y",
-        "gpsr-mcp@0.3.3"
+        "gpsr-mcp@0.3.4"
       ]
     }
   }
@@ -360,10 +364,10 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
 
 [View sample input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json) · [See the matching report](https://github.com/outsmall/gpsr-mcp/blob/main/examples/report.json)
 
-For your own data, save the [sample input](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.3/examples/input.json) as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
+For your own data, save the [sample input](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/examples/input.json) as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.3 --stdin < input.json
+npx -y gpsr-mcp@0.3.4 --stdin < input.json
 ~~~
 
 ## Agent reference
@@ -480,7 +484,7 @@ The corresponding structured result is shown below.
 | --- | --- |
 | The AI client lists no tools | Check Node.js 22+, restart the client and inspect the server log. Use the server without CLI flags. |
 | The terminal appears idle | Without flags the process waits for MCP requests. Run the demo for an immediate example. |
-| Input fails validation | Compare with the [schema](https://github.com/outsmall/gpsr-mcp/blob/v0.3.3/examples/tool.json). Use one UTF-8 JSON document up to 1 MiB for `--stdin`. Check the full batch before retrying. |
+| Input fails validation | Compare with the [schema](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/tool.json). Use one UTF-8 JSON document up to 1 MiB for `--stdin`. Check the full batch before retrying. |
 | A server with this name already exists | Keep one configuration. Preserve unrelated entries in your client. |
 | First launch fails offline | Install dependencies in an approved connected environment and use the local Node.js path below. |
 | Remove this integration | Remove the server entry and any optional skill from the client, then restart. Service agreements are separate. |
