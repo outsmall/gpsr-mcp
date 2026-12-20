@@ -59,6 +59,10 @@ Start with the items due to ship first. Record which fields appear on each offer
 
 > Check this EU catalog with review_listing_fields. Group missing details by field and list the affected product references. If several rows have the same gap, flag the shared template for review. Put unresolved safety and language questions in a separate list.
 
+**Working from a partial export?** The tool compares the field names in `provided` with its checklist. Its `missing` list can include columns you never exported. Keep the original column headings for comparison. For example, a contacts-only export cannot tell you whether the product page has a photo. Tell your AI what a blank cell means, then add this instruction.
+
+> Use review_listing_fields and compare each result with the original column headings. Interpret blanks as I described. If I did not specify what a blank means, flag it for review. Treat every column outside the export as unverified.
+
 Suppose 80 items are missing the same electronic contact. Before chasing 80 records, inspect one listing and its template. If the export dropped a column, correct it and run the check again. If the template omitted the field, you now know which listings need a second look.
 
 - **Catalog operations** can compare the affected references with the live offers.
@@ -199,6 +203,10 @@ npx -y gpsr-mcp@0.3.4 --demo
 如果您经营一家拥有数百甚至数千个 SKU 的店铺，不妨先从准备发货的那一批开始。把实际页面上有哪些字段整理成匿名清单，再向已接入 GPSR MCP 的 AI 助手提出要求。
 
 > 请检查这批准备在欧盟销售的商品。按问题类型列出缺少制造商信息、欧盟责任人信息和安全资料的商品。把需要人工判断的问题单独列出来。如果多行缺同一个字段，提醒我先检查共用模板。
+
+**只导出了部分列？** 工具会把 `provided` 中没有列出的必查字段放进 `missing`，其中可能包括没导出的列。请保留原表头用于核对。例如，只导出联系方式时，无法判断商品页有没有图片。先告诉 AI 空白代表什么。含义不明的空白也要留待核实。可追加这句话。
+
+> 请用 review_listing_fields 检查，再对照原表头分组。按我已说明的空白含义判断表内缺项。没有导出的列一律列为待核实。
 
 - **运营人员**可以先查共用模板。若 80 个商品都缺同一字段，先确认是页面漏填，还是导出表没带出该列。
 - **采购人员**可以用保存在本地的代号对照表，按供应商整理补件清单。
