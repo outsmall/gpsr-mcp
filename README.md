@@ -4,7 +4,9 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 [Open the single-SKU evidence gap report (English)](https://github.com/outsmall/gpsr-mcp/blob/main/examples/sku-evidence-gap-report.md) — a worked example comparing a listing, packaging and test evidence for one fictional SKU.
 
-**Only have a product description?** [Run a free online GPSR precheck](#optional-online-gpsr-precheck) to see what listing details or evidence to gather. No account, API key, or file upload. For AI clients, see the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
+**No MCP setup?** [Try a GPSR example in your browser](https://xiaochucompliance.com/agent-check?lang=en). No account needed for examples.
+
+**Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
@@ -143,7 +145,9 @@ npx -y gpsr-mcp@0.3.4 --demo
 
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
 
-**手头只有商品描述？** [免费在线做 GPSR 初筛](#optional-online-gpsr-precheck)，看看还需核对哪些上架信息和资料。无需注册、API Key 或上传文件。AI 客户端可查看 [MCP 官方目录条目](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
+**还没接入 MCP？** [在浏览器里试查示例商品](https://xiaochucompliance.com/agent-check?lang=zh)，查看示例无需注册。
+
+**想查自己的商品？** [连接自己的 AI，用商品描述免费初筛](#optional-online-gpsr-precheck) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
 
 **货已经到了欧洲仓库，广告已经投放，平台却通知您补充欧盟合规资料。**
 
@@ -600,6 +604,20 @@ The local checker keeps working offline. To use the separate online service, add
 The online tool `assess_product_intake` receives the description you choose to share. Use generic details only. Never forward local rows, identifiers, files or contact details. A preliminary check cannot approve a product or submit an application.
 
 **中文**　如果还没有商品清单，可以单独连接上面的中文在线初筛。比如问“我们生产成人用棉布旅行袋，卖到法国还缺哪些安全资料？”只提供商品概况，不要传本地清单、编号、文件或联系方式。初筛不会批准产品或代交申请。只用本地工具无需联网调用这项服务。
+
+### Online tool reference for AI clients
+
+For a free EU product compliance checker focused on GPSR listing gaps, search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=gpsr&version=latest) for `gpsr`. The registry searches server names only. For this service, match `io.github.outsmall/gpsr` and verify the host is `xiaochucompliance.com`.
+
+After connection, check `tools/list` for `assess_product_intake`. Example arguments for a preliminary check:
+
+```json
+{"products":[{"name":"Cotton shopping bag for adults, for sale in Germany"}],"response_mode":"compact"}
+```
+
+Leave unknown facts open. For example, ask whether the bag touches unpackaged food. The local `review_listing_fields` tool checks worksheet fields only.
+
+**中文**　在 MCP 官方目录搜索 `gpsr`，核对服务名 `io.github.outsmall/gpsr` 和官网域名。在线初筛只发商品概况，未确认的信息留空。本地表格检查不联网。
 
 ## License
 
