@@ -341,7 +341,15 @@ claude plugin marketplace add outsmall/gpsr-mcp
 claude plugin install gpsr@xiaochu-gpsr
 ~~~
 
-Restart Claude Code. Ask it to **check the GPSR worksheet and separate missing EU responsible person fields from unresolved safety questions**. The plugin starts the local npm server. Skip manual MCP setup if you choose this route. The AI client may process your inputs remotely.
+Restart Claude Code in the project where you want to use the plugin. Check the three stages separately:
+
+1. `claude plugin list --json` — find `gpsr@xiaochu-gpsr` with `enabled: true`.
+2. `claude plugin details gpsr@xiaochu-gpsr` — look for the `check-gpsr-sheet` skill and `gpsr-mcp` server.
+3. `claude mcp list` — check the connection. If it says `Not checked (folder not trusted)`, installation may already be complete. Review the folder before deciding whether to trust it. For an unfamiliar folder, leave it untrusted and try the [local CSV example](#check-a-csv-locally) in a separate folder you control.
+
+**中文**　插件启用、工具可见和服务连通是三个步骤。若提示当前文件夹未受信任，先核对项目内容，无需反复安装。也可以在自己管理的单独目录验证本地示例。
+
+Once connected, ask Claude Code to **check the GPSR worksheet and separate missing EU responsible person fields from unresolved safety questions**. The plugin starts the local npm server. Skip manual MCP setup if you choose this route. The AI client may process your inputs remotely.
 
 ## Give an agent a task
 
