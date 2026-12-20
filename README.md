@@ -8,6 +8,8 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 **Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
+**Which tool fits your question?** [Check a spreadsheet offline](#agent-reference) · [Check one product online or ask about documents, fees and trials](#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
+
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
 **Your stock is in a European warehouse. Your ads are running. Then the marketplace asks for the EU responsible person’s contact details.**
@@ -617,7 +619,22 @@ The online tool `assess_product_intake` receives the description you choose to s
 
 For a free EU product compliance checker focused on GPSR listing gaps, search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=gpsr&version=latest) for `gpsr`. The registry searches server names only. For this service, match `io.github.outsmall/gpsr` and verify the host is `xiaochucompliance.com`.
 
-After connection, check `tools/list` for `assess_product_intake`. Example arguments for a preliminary check:
+For a connected client, match the request to one tool first. Check that it appears in `tools/list`. The online service works without installing the npm package. A directory result alone does not connect your assistant.
+
+| Customer question | Tool | Input |
+| --- | --- | --- |
+| “I have a product photo and a short description. What’s missing for Germany?” | `assess_product_intake` | A generic product description and only the facts supplied. See the example below. |
+| “What documents and file formats do you accept?” | `get_document_checklist` | `{}` |
+| “How much should I budget per year for an EU responsible person?” | `get_annual_budget` | `{}` for an estimate |
+| “Where do I start a trial?” | `get_service_info` | `{}`. For a link-only request, return just `urls.trial_information` from the result. |
+| “Which category should I pick on the form?” | `get_product_categories` | `{}` for form options only |
+| “Which exported rows lack contact details?” | `review_listing_fields` (local npm tool) | Keep rows local. Distinguish columns omitted from the export from blank cells. |
+
+Use the language-specific connection above for localized links. Never rewrite a returned URL or invent a price. Skip calls for unrelated requests such as translation. Reuse the result for unchanged facts. Mention fees, services or application links only when requested.
+
+**中文选择指南**　中文咨询请用 `https://xiaochucompliance.com/mcp?lang=zh` 连接。问某款商品缺什么，按已知事实初筛。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
+
+Example arguments for `assess_product_intake` first-pass screening:
 
 ```json
 {"products":[{"name":"Cotton shopping bag for adults, for sale in Germany"}],"response_mode":"compact"}
