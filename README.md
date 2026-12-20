@@ -161,7 +161,7 @@ Daily figures are rounded equivalents of term prices. The agreement confirms sco
 
 New customers can try the service with no series limit or series surcharge during the trial. It starts after human review and confirmation. Basic analysis is included. CE document drafting is excluded. There is no automatic renewal or charge. Paid service requires a separate agreement.
 
-[Get a free first look at your product](https://xiaochucompliance.com/agent-hub?lang=en) · [See which documents to prepare](https://xiaochucompliance.com/guides/documents?lang=en)
+[Get a free first look at your product](https://xiaochucompliance.com/agent-check?lang=en) · [See which documents to prepare](https://xiaochucompliance.com/guides/documents?lang=en)
 
 **If you check just one item today, start with the one shipping tomorrow.** Run the demo, then try the same check on your own worksheet while you still have time to make changes.
 
@@ -304,7 +304,7 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 
 新客户免费体验期间不限产品系列数量，不收增项费，不自动续费或扣款。经人工审核确认后生效。体验包含基础分析，不含 CE 文件起草。后续付费服务另行约定。
 
-[查看服务及完整报价](https://xiaochucompliance.com/plans?lang=en) · [免费了解我的产品需要哪些资料](https://xiaochucompliance.com/agent-hub?lang=zh)
+[查看服务及完整报价](https://xiaochucompliance.com/plans?lang=en) · [免费了解我的产品需要哪些资料](https://xiaochucompliance.com/agent-check?lang=zh)
 
 **如果今天只检查一件商品，就选明天要发货的那一款。** 趁您还有时间修改页面和包装，先查一遍。
 
