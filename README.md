@@ -276,7 +276,7 @@ npx -y gpsr-mcp@0.3.4 --demo
 
 ## Setup and developer guide · 安装与开发者指南
 
-[Client setup](#connect-an-ai-assistant-with-npm) · [Batch input](#run-a-batch-without-an-mcp-client) · [Worked example](#worked-example) · [Troubleshooting](#troubleshooting) · [Source installation](#run-from-source)
+[Client setup](#connect-an-ai-assistant-with-npm) · [Copilot CLI](#check-two-listings-in-github-copilot-cli) · [Batch input](#run-a-batch-without-an-mcp-client) · [Worked example](#worked-example) · [Troubleshooting](#troubleshooting) · [Source installation](#run-from-source)
 
 ## Try a listing check
 
@@ -324,6 +324,36 @@ npx -y gpsr-mcp@0.3.4 --schema
 ~~~
 
 ## Connect an AI assistant with npm
+
+### Check two listings in GitHub Copilot CLI
+
+With Node.js 22+ and GitHub Copilot CLI installed, run the following once if you have not already configured this server. This adds a local MCP server to your user settings. The first run may download the package from npm. Check that the command and version match before allowing it to run.
+
+**中文安装** 已安装 Node.js 22 或更高版本和 GitHub Copilot CLI 后，若尚未配置此服务，运行下面两行命令。首次运行可能从 npm 下载软件包。确认显示的命令和版本与下方一致后再启用。
+
+~~~sh
+copilot mcp add gpsr-mcp -- npx -y gpsr-mcp@0.3.4
+copilot mcp get gpsr-mcp
+~~~
+
+Open a new Copilot CLI session and try the example below. The checker runs locally, but your AI provider may process the conversation remotely. Use anonymous references and describe which fields are present. Omit actual addresses, contact details and customer files.
+
+> We have two online product listings for Germany. For demo-A the manufacturer is outside the EU and the listing has only the manufacturer's name, a photo and a product identifier. For demo-B we have the manufacturer's name, postal address and email, a photo, product identifier and product type. We don't yet know where its manufacturer is established. We haven't assessed the need for warnings on either one. What is missing from each listing and what still needs checking?
+
+**中文试用** 在新会话中只描述有哪些字段。检查工具在本机运行，但 AI 服务商可能在云端处理对话，请勿粘贴真实联系方式或客户文件。
+
+> 我有两条准备在德国上架的商品。demo-A 的制造商在欧盟外，页面只有制造商名称、商品图和商品识别码。demo-B 已有制造商名称、邮寄地址和邮箱，以及商品图、识别码和商品类型，制造商所在地还不确定。两款都还没评估是否需要警示。请分别列出缺失信息和待核实事项。
+
+**Check the result** · [Sample input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json) · [Expected report](https://github.com/outsmall/gpsr-mcp/blob/main/examples/report.json)
+
+- **demo-A** should show six gaps. Add the manufacturer’s postal and electronic addresses, the product type, and the EU responsible person’s name and postal and electronic addresses.
+- **demo-B** needs confirmation of the manufacturer’s location before deciding which roles apply. Both listings still need a safety information review.
+
+A 应列出六项缺口，包括制造商邮寄地址和电子地址、商品类型，以及欧盟责任人名称、邮寄地址和电子地址。B 需先确认制造商所在地。两款都要核实警示要求。字段齐全不代表合规获批。
+
+Look for a completed `review_listing_fields` call in Copilot to confirm that it used the checker. A text answer alone does not confirm a tool call. 在 Copilot 中查看工具调用记录，确认检查已成功运行。
+
+To remove the entry you added, run `copilot mcp remove gpsr-mcp`. 如需移除本次添加的配置，运行此命令即可。
 
 ### Try a sample in Codex CLI · 用 Codex 试查一件商品
 
