@@ -144,9 +144,9 @@ If your existing appointment covers the product, you may only need to update the
 | If billed per model | 10 |
 | With Xiaochu, if the range is confirmed as one product series | **1** |
 
-Standard includes three series. Within a covered series, additional models, colours and barcodes carry **no extra fee**. If all 400 SKUs fit within a series already covered, the series surcharge is US$0.
+[Standard](https://xiaochucompliance.com/plans?lang=en) covers **up to 100 confirmed, eligible low-risk product families for one contracting business**. If all 400 SKUs belong to one confirmed family, they count once. Register every SKU. Models, colours and barcodes within that family cost no extra.
 
-Even if this entire range forms your fourth confirmed series, the published additional fee is **US$39 per year for that whole series**. A one-year Standard plan covering four series would total US$129 + US$39 = **US$168**, before any separately agreed work.
+If these 400 SKUs form your fourth eligible family, **the extra family fee is US$0**. The one-year Standard price stays at US$129. Families beyond 100 or with uncertain risk or grouping need an individual quote.
 
 Confirm the grouping before you sign. Substantial changes in design, intended use, manufacturing or risk may require separate review. The number of spreadsheet rows does not set your bill.
 
@@ -291,9 +291,9 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 | 如果按每个型号计算 | 10 |
 | 霄楚按经确认的产品系列计算 | **1** |
 
-同一产品系列内，增加型号、颜色和条形码不另收费。标准套餐已含 3 个产品系列。上述 400 个 SKU 如果属于已覆盖的系列，新增系列费用就是 **0 美元**。
+[标准套餐](https://xiaochucompliance.com/plans?lang=zh)为同一签约主体包含**最多 100 个经确认符合条件的普通低风险产品系列**。上述 400 个 SKU 如果属于同一系列，只计一次。每个 SKU 仍需登记。系列内增加型号、颜色和条码不另收费。
 
-即使这 400 个 SKU 构成您的第 4 个系列，按现行参考价也只增加 **每年 39 美元，覆盖这整个新增系列**。按标准版一年期计算，4 个系列合计 129 + 39 = **168 美元**，另行约定的工作除外。
+如果这 400 个 SKU 构成第 4 个符合条件的系列，**新增系列费为 0 元**。一年期标准套餐仍为 880 元，按下方[美元价表](https://xiaochucompliance.com/plans?lang=en)报价为 129 美元。超出 100 个系列或风险、归类待确认的部分另行人工报价。
 
 签约前，请先确认哪些商品属于同一系列。设计、用途、生产安排或风险有实质差异的产品需要单独核实。检查清单的行数不决定收费。
 
