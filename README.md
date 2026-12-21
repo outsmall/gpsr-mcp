@@ -648,7 +648,9 @@ The example flags missing manufacturer contact fields, product type and responsi
 
 Only have a product description? For example, “We make cotton travel pouches for adults. What safety information is missing for France?”
 
-The local checker keeps working offline. To use the separate online service, add **one** Streamable HTTP connection in a compatible MCP client. Choose [English](https://xiaochucompliance.com/agent-hub?lang=en#connections) or [中文](https://xiaochucompliance.com/agent-hub?lang=zh#connections) for setup guidance.
+For an online check, open your AI app’s MCP settings and add **one** of the URLs below as **Streamable HTTP**. No API key is needed. Check that `assess_product_intake` appears in the tool list. If your app cannot connect, [check your own product in the browser](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck).
+
+**中文**　在支持远程 MCP 的 AI 客户端里，选择 **Streamable HTTP**，添加下方中文地址，无需密钥。连接后查看工具列表中是否有 `assess_product_intake`。如果不支持连接，可[直接在官网检查自己的商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)。
 
 - English `https://xiaochucompliance.com/mcp?lang=en`
 - 中文 `https://xiaochucompliance.com/mcp?lang=zh`
