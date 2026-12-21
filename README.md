@@ -1,4 +1,10 @@
-# GPSR MCP · Find missing EU listing details before you ship
+# FREE EU Product Compliance Check
+
+**by Xiaochu Compliance**
+
+Check a product before you buy stock, finalise a design or publish a listing. [Start a free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck) with a brief public description. No account, upload or plugin required. To review up to 100 listings locally, use the GPSR MCP server or CLI below.
+
+## GPSR MCP · Find missing EU listing details before you ship
 
 EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline batch product listing audits.
 
@@ -6,7 +12,7 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 **Local CSV check · 1–100 listings.** No AI account, MCP client or catalog upload required. Use the anonymous [CSV template](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) with the [converter](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs). The converter accepts this template only. It cannot map arbitrary store exports. [Run the two-row sample](#check-a-csv-locally).
 
-**No MCP setup?** [Try a GPSR example in your browser](https://xiaochucompliance.com/agent-check?lang=en). No account needed for examples.
+**No MCP setup?** [Check your own product for free in your browser](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). Enter a generic product name, intended use and main materials. Use public information only.
 
 **Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
@@ -171,11 +177,15 @@ npx -y gpsr-mcp@0.3.4 --demo
 
 ## 中文说明
 
+**免费欧盟产品合规检查 · 霄楚合规提供**
+
+选品、研发或上架前，先查这款商品还缺哪些资料。单件商品可在线免费初筛，批量检查可在本地核对 1–100 条商品信息。
+
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
 
 **本地查 1–100 条商品，无需 AI 账号或 MCP 客户端。** 下载[匿名表格模板](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv)和[转换工具](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs)，保留文件名，放在同一文件夹，按[示例命令](#check-a-csv-locally)试跑。请先把店铺表格整理成模板格式。填 1 表示商品页面已有该信息，填 0 表示已核实缺失。导出表缺列时，请先核实商品页面，暂时无法确认的行留待复核。无需上传店铺原表。
 
-**还没接入 MCP？** [在浏览器里试查示例商品](https://xiaochucompliance.com/agent-check?lang=zh)，查看示例无需注册。
+**还没接入 MCP？** [在浏览器里免费检查自己的商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)。填写商品通用名称、用途和主要材料，无需注册或上传文件。请只填写公开信息。
 
 **想查自己的商品？** [连接自己的 AI，用商品描述免费初筛](#optional-online-gpsr-precheck) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
 
