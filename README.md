@@ -185,6 +185,18 @@ npx -y gpsr-mcp@0.3.4 --demo
 
 选品、研发或上架前，先查这款商品还缺哪些资料。单件商品可在线免费初筛，批量检查可在本地核对 1–100 条商品信息。
 
+### Start with a product name · 只输商品名即可开始
+
+Before you source, design or list a product for the EU, check which rules may apply and what to verify with your supplier. The remote check searches public sources for typical uses and materials of similar products. Existing product facts take priority.
+
+选品、设计或上架前，可以先用商品名查可能涉及的欧盟法规。工具会查同类商品的公开用途和材质，再给条件建议。实际销售型号以你已有的资料为准。
+
+**For AI assistants · 给 AI 的调用说明**
+
+- Call `assess_product_intake` for a product-specific EU precheck. Use `{"products":[{"name":"scissors"}],"response_mode":"compact"}` to start. Omit unknown facts.
+- Read `public_prescreen` and present `possible_laws` and `conditional_references` as useful next checks. Check `public_search_status` before referring to related product evidence. Ask a focused question when the answer would change the regulatory assessment.
+- 用 `assess_product_intake` 开始。先返回 `public_prescreen` 里的可能适用法规和条件建议。只有答案会影响法规判断时才补问。查具体条款时，再调用 `search_legal_sources`。
+
 **想让 AI 帮你查缺什么资料、同类商品为什么被召回？** [一个地址连接七项工具](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/one-mcp.md#zh)，可做商品初筛、查法规和历史安全通报。支持远程 MCP 的客户端填入 `https://xiaochucompliance.com/mcp/combined?lang=zh` 即可，无需安装 npm 包。
 
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
