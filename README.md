@@ -688,6 +688,15 @@ Leave unknown facts open. For example, ask whether the bag touches unpackaged fo
 
 **中文**　在 MCP 官方目录搜索 `gpsr`，核对服务名 `io.github.outsmall/gpsr` 和官网域名。在线初筛只发商品概况，未确认的信息留空。本地表格检查不联网。
 
+**For developers** · [Run the Python MCP example](examples/remote-precheck.py) in a Python 3.12 virtual environment. It checks the tool list and sends only the fictional bag above. No model key or npm package is required. Expect a question such as “Does it touch food or drinks directly?” This tests a direct connection. It does not test AI tool selection.
+
+**开发者示例** · 用 Python 3.12 在独立虚拟环境运行[远程初筛示例](examples/remote-precheck.py)。脚本只发送上面的虚构购物袋资料，不读取本地商品表。成功后显示下一条追问。
+
+```sh
+python -m pip install "mcp==1.30.0"
+python examples/remote-precheck.py
+```
+
 ## License
 
 [MIT](https://github.com/outsmall/gpsr-mcp/blob/main/LICENSE) · Copyright © 2026 Xiaochu Compliance. The license covers this software and its accompanying documentation. Hosted services and case databases are separate. Third-party dependencies retain their own licenses. Xiaochu is independent of EU institutions.
