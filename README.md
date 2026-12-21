@@ -18,9 +18,9 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 **Using ChatGPT?** [Connect XC Compliance – GPSR](https://chatgpt.com/plugins/plugin_asdk_app_6b070c7ab2888191a8724102b1e7173e) and ask “I sell one bag in six colours. What documents do I need, and how is the annual EU representative fee estimated?” For a product precheck, use the browser form above.
 
-**Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
+**Have your own product description?** [Connect your AI for a free online GPSR precheck](https://github.com/outsmall/gpsr-mcp/blob/main/README.md#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
-**Which tool fits your question?** [Check a CSV locally without an AI client](#check-a-csv-locally) · [Check one product online or ask about documents, fees and trials](#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
+**Which tool fits your question?** [Check a CSV locally without an AI client](#check-a-csv-locally) · [Check one product online or ask about documents, fees and trials](https://github.com/outsmall/gpsr-mcp/blob/main/README.md#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
 
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
@@ -195,7 +195,7 @@ npx -y gpsr-mcp@0.3.4 --demo
 
 **用 ChatGPT？** [连接霄楚合规 AI 助手](https://chatgpt.com/plugins/plugin_asdk_app_6b070c7ab2888191a8724102b1e7173e)，试着问：“同一款包有六种颜色，办欧代要准备哪些资料？年费怎么算？”商品初筛请用上方的免费表单。
 
-**想查自己的商品？** [连接自己的 AI，用商品描述免费初筛](#optional-online-gpsr-precheck) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
+**想查自己的商品？** [连接自己的 AI，用商品描述免费初筛](https://github.com/outsmall/gpsr-mcp/blob/main/README.md#optional-online-gpsr-precheck) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
 
 **货已经到了欧洲仓库，广告已经投放，平台却通知您补充欧盟合规资料。**
 
