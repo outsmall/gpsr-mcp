@@ -667,11 +667,15 @@ The online tool `assess_product_intake` receives the description you choose to s
 
 For a free EU product compliance checker focused on GPSR listing gaps, search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=gpsr&version=latest) for `gpsr`. The registry searches server names only. For this service, match `io.github.outsmall/gpsr` and verify the host is `xiaochucompliance.com`.
 
+**Does the customer want a form or a result?** If they want to fill in a form themselves, give them the [free EU product safety form](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). No sign-up or file upload is required. Do not call a tool or put product details in the URL.
+
+If they ask you to check a product online, share only the public facts they authorise. If the scope is unclear, ask what you may send and explain why. If the tool is unavailable or fails, say the check did not run or could not be verified. Never present a suggested checklist as a tool result. If the customer asks to stay offline, keep the answer local.
+
 For a connected client, match the request to one tool first. Check that it appears in `tools/list`. The online service works without installing the npm package. A directory result alone does not connect your assistant.
 
 | Customer question | Tool | Input |
 | --- | --- | --- |
-| “I have a product photo and a short description. What’s missing for Germany?” | `assess_product_intake` | A generic product description and only the facts supplied. See the example below. |
+| “Use my public product description to check what’s missing for Germany.” | `assess_product_intake` | Send only authorised facts. If the result asks a follow-up question, explain what the answer will change. |
 | “What documents and file formats do you accept?” | `get_document_checklist` | `{}` |
 | “How much should I budget per year for an EU responsible person?” | `get_annual_budget` | `{}` for an estimate |
 | “Where do I start a trial?” | `get_service_info` | `{}`. For a link-only request, return just `urls.trial_information` from the result. |
@@ -680,7 +684,7 @@ For a connected client, match the request to one tool first. Check that it appea
 
 Use the language-specific connection above for localized links. Never rewrite a returned URL or invent a price. Skip calls for unrelated requests such as translation. Reuse the result for unchanged facts. Mention fees, services or application links only when requested.
 
-**中文选择指南**　中文咨询请用 `https://xiaochucompliance.com/mcp?lang=zh` 连接。问某款商品缺什么，按已知事实初筛。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
+**中文选择指南**　中文咨询请用 `https://xiaochucompliance.com/mcp?lang=zh` 连接。客户想自己填表时，只给[免费商品自查表](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)，不调用工具，不在链接中附加商品资料。客户明确请你在线代查时，只发送获准使用的公开信息。范围不清就先问清楚，并说明原因。需要追问时，解释答案会影响哪项判断。工具不可用或调用失败时，如实说明未完成核查。客户要求离线时，不联网。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
 
 Example arguments for `assess_product_intake` first-pass screening:
 
