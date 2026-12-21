@@ -4,6 +4,8 @@
 
 Check a product before you buy stock, finalise a design or publish a listing. [Start a free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck) with a brief public description. No account, upload or plugin required. To review up to 100 listings locally, use the GPSR MCP server or CLI below.
 
+**Can my AI check a product and find similar recalls?** [Connect seven tools with one URL](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/one-mcp.md) to spot missing information, look up EU rules and compare historical Safety Gate alerts. In a remote MCP client, use `https://xiaochucompliance.com/mcp/combined?lang=en`. No npm install required.
+
 ## GPSR MCP · Find missing EU listing details before you ship
 
 EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline batch product listing audits.
@@ -182,6 +184,8 @@ npx -y gpsr-mcp@0.3.4 --demo
 **免费欧盟产品合规检查 · 霄楚合规提供**
 
 选品、研发或上架前，先查这款商品还缺哪些资料。单件商品可在线免费初筛，批量检查可在本地核对 1–100 条商品信息。
+
+**想让 AI 帮你查缺什么资料、同类商品为什么被召回？** [一个地址连接七项工具](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/one-mcp.md#zh)，可做商品初筛、查法规和历史安全通报。支持远程 MCP 的客户端填入 `https://xiaochucompliance.com/mcp/combined?lang=zh` 即可，无需安装 npm 包。
 
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
 
@@ -656,6 +660,13 @@ For an online check, open your AI app’s MCP settings and add **one** of the UR
 
 **中文**　在支持远程 MCP 的 AI 客户端里，选择 **Streamable HTTP**，添加下方中文地址，无需密钥。连接后查看工具列表中是否有 `assess_product_intake`。如果不支持连接，可[直接在官网检查自己的商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)。
 
+- English · seven tools `https://xiaochucompliance.com/mcp/combined?lang=en`
+- 中文 · 七项工具 `https://xiaochucompliance.com/mcp/combined?lang=zh`
+
+**Already connected?** Keep your current setup if it meets your needs. The following two addresses each offer the five product and service tools only. To add legal research and Safety Gate alerts, try the combined address in an empty project first. Avoid loading both sets of tools together.
+
+**已有连接？** 下方旧地址仍可查商品和服务，共五项工具。想同时查法规和历史通报，可在空项目试用上方统一地址。已有连接能满足需求时无需改动，避免重复配置。
+
 - English `https://xiaochucompliance.com/mcp?lang=en`
 - 中文 `https://xiaochucompliance.com/mcp?lang=zh`
 
@@ -680,11 +691,18 @@ For a connected client, match the request to one tool first. Check that it appea
 | “How much should I budget per year for an EU responsible person?” | `get_annual_budget` | `{}` for an estimate |
 | “Where do I start a trial?” | `get_service_info` | `{}`. For a link-only request, return just `urls.trial_information` from the result. |
 | “Which category should I pick on the form?” | `get_product_categories` | `{}` for form options only |
+| “What does the EU rule say?” | `search_legal_sources` (combined) | For an exact provision, include the official document URL and article in `query`. Check the returned version and source. |
+| “Have similar products been recalled?” | `search_risk_cases` (combined) | Use a generic product and hazard or an exact alert number in `query`. A similar alert does not identify your item. |
+
 | “Which exported rows lack contact details?” | `review_listing_fields` (local npm tool) | Keep rows local. Distinguish columns omitted from the export from blank cells. |
 
 Use the language-specific connection above for localized links. Never rewrite a returned URL or invent a price. Skip calls for unrelated requests such as translation. Reuse the result for unchanged facts. Mention fees, services or application links only when requested.
 
-**中文选择指南**　中文咨询请用 `https://xiaochucompliance.com/mcp?lang=zh` 连接。客户想自己填表时，只给[免费商品自查表](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)，不调用工具，不在链接中附加商品资料。客户明确请你在线代查时，只发送获准使用的公开信息。范围不清就先问清楚，并说明原因。需要追问时，解释答案会影响哪项判断。工具不可用或调用失败时，如实说明未完成核查。客户要求离线时，不联网。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
+**中文选择指南**　中文咨询可用 `https://xiaochucompliance.com/mcp/combined?lang=zh` 连接。客户想自己填表时，只给[免费商品自查表](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)，不调用工具，不在链接中附加商品资料。客户明确请你在线代查时，只发送获准使用的公开信息。范围不清就先问清楚，并说明原因。需要追问时，解释答案会影响哪项判断。工具不可用或调用失败时，如实说明未完成核查。客户要求离线时，不联网。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
+
+**Keep the answer with the right product.** If the seller explicitly confirms a lamp is rechargeable, set `products[i].intake_answers.powered` to `"yes"` for that lamp only. Do not copy the answer to other products. Ask about missing facts one at a time and explain why they matter.
+
+**多件商品分别记录。** 例如，卖家说明台灯可以充电，只在台灯这一行填写 `intake_answers.powered` 为 `"yes"`。同批的购物袋不能沿用这一答案。已明确的信息不再追问，缺少的信息一次问一项，并说清原因。
 
 Example arguments for `assess_product_intake` first-pass screening:
 
@@ -696,9 +714,9 @@ Leave unknown facts open. For example, ask whether the bag touches unpackaged fo
 
 **中文**　在 MCP 官方目录搜索 `gpsr`，核对服务名 `io.github.outsmall/gpsr` 和官网域名。在线初筛只发商品概况，未确认的信息留空。本地表格检查不联网。
 
-**For developers** · [Run the Python MCP example](examples/remote-precheck.py) in a Python 3.12 virtual environment. It checks the tool list and sends only the fictional bag above. No model key or npm package is required. Expect a question such as “Does it touch food or drinks directly?” This tests a direct connection. It does not test AI tool selection.
+**For developers** · [Run the Python MCP example](examples/remote-precheck.py) in a Python 3.12 virtual environment. It uses the five-tool endpoint, checks the tool list and sends only the fictional bag above. No model key or npm package is required. Expect a question such as “Does it touch food or drinks directly?” This tests a direct connection. It does not test AI tool selection.
 
-**开发者示例** · 用 Python 3.12 在独立虚拟环境运行[远程初筛示例](examples/remote-precheck.py)。脚本只发送上面的虚构购物袋资料，不读取本地商品表。成功后显示下一条追问。
+**开发者示例** · 用 Python 3.12 在独立虚拟环境运行[远程初筛示例](examples/remote-precheck.py)。脚本使用五项工具的原地址，只发送上面的虚构购物袋资料，不读取本地商品表。成功后显示下一条追问。
 
 ```sh
 python -m pip install "mcp==1.30.0"
