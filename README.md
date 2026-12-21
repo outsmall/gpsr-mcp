@@ -14,6 +14,8 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 **No MCP setup?** [Check your own product for free in your browser](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). Enter a generic product name, intended use and main materials. Use public information only.
 
+**Using ChatGPT?** [Connect XC Compliance – GPSR](https://chatgpt.com/plugins/plugin_asdk_app_6b070c7ab2888191a8724102b1e7173e) and ask “I sell one bag in six colours. What documents do I need, and how is the annual EU representative fee estimated?” For a product precheck, use the browser form above.
+
 **Have your own product description?** [Connect your AI for a free online GPSR precheck](#optional-online-gpsr-precheck) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest).
 
 **Which tool fits your question?** [Check a CSV locally without an AI client](#check-a-csv-locally) · [Check one product online or ask about documents, fees and trials](#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
@@ -186,6 +188,8 @@ npx -y gpsr-mcp@0.3.4 --demo
 **本地查 1–100 条商品，无需 AI 账号或 MCP 客户端。** 下载[匿名表格模板](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv)和[转换工具](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs)，保留文件名，放在同一文件夹，按[示例命令](#check-a-csv-locally)试跑。请先把店铺表格整理成模板格式。填 1 表示商品页面已有该信息，填 0 表示已核实缺失。导出表缺列时，请先核实商品页面，暂时无法确认的行留待复核。无需上传店铺原表。
 
 **还没接入 MCP？** [在浏览器里免费检查自己的商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)。填写商品通用名称、用途和主要材料，无需注册或上传文件。请只填写公开信息。
+
+**用 ChatGPT？** [连接霄楚合规 AI 助手](https://chatgpt.com/plugins/plugin_asdk_app_6b070c7ab2888191a8724102b1e7173e)，试着问：“同一款包有六种颜色，办欧代要准备哪些资料？年费怎么算？”商品初筛请用上方的免费表单。
 
 **想查自己的商品？** [连接自己的 AI，用商品描述免费初筛](#optional-online-gpsr-precheck) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.outsmall%2Fgpsr/versions/latest)。
 
