@@ -43,6 +43,8 @@ try {
   } else {
     await client.connect(new StdioClientTransport({command:process.execPath,
       args:[fileURLToPath(new URL('./server.mjs',import.meta.url))]}));
+    assert.equal(client.getServerVersion()?.name, pkg.name);
+    assert.equal(client.getServerVersion()?.version, pkg.version);
   }
   const list=await client.listTools();
   assert.deepEqual(list.tools.map(t=>t.name),[name]);

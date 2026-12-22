@@ -1,6 +1,6 @@
 {
   "name": "gpsr-mcp",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Free EU Product Compliance Check by Xiaochu Compliance. Start with a product name to find EU rules and evidence to check. The gpsr-mcp package audits GPSR listings locally. Connect the remote MCP for legal sources and historical Safety Gate alerts.",
   "author": "Xiaochu Compliance",
   "license": "MIT",
