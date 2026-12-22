@@ -8,7 +8,7 @@
 | --- | --- |
 | Check one product before sourcing or listing | [Free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). No sign-up or upload. |
 | Let my AI check a product, look up an EU provision or compare recalls | [Glama remote listing](https://glama.ai/mcp/connectors/io.github.outsmall/gpsr) · [Seven-tool remote connection](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/one-mcp.md). |
-| See what an evidence-gap report looks like | [Open the fictional SKU evidence-gap report](examples/sku-evidence-gap-report.md). |
+| See what an evidence-gap report looks like | [Open the fictional SKU evidence-gap report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/sku-evidence-gap-report.md). |
 
 **Try a two-model check.** Ask “I'm selling a desk lamp in the EU. One version has physical buttons and the other uses Bluetooth. What should I verify for each?” Compare the answers and follow the official source for each supported candidate. The versioned reference library covers 23 EU legal acts. Use `search_legal_sources` to check the relevant provision and version.
 
