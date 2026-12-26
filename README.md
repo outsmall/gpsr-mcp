@@ -24,7 +24,7 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 [Open the single-SKU evidence gap report (English)](https://github.com/outsmall/gpsr-mcp/blob/main/examples/sku-evidence-gap-report.md) — a worked example comparing a listing, packaging and test evidence for one fictional SKU.
 
-**Local CSV check · 1–100 listings.** No AI account, MCP client or catalog upload required. Use the anonymous [CSV template](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) with the [converter](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs). The converter accepts this template only. It cannot map arbitrary store exports. [Run the two-row sample](#check-a-csv-locally).
+**Check a GPSR listing spreadsheet locally.** No AI account, MCP client or catalogue upload required. For 500 listings, use five batches of 100 and keep each anonymous reference to join results back to your spreadsheet. Use the anonymous [CSV template](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) with the [converter](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs). The converter accepts this template only. It cannot map arbitrary store exports. [Run the two-row sample](#check-a-csv-locally).
 
 **No MCP setup?** [Check your own product for free in your browser](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). Enter a generic product name, intended use and main materials. Use public information only.
 
@@ -57,13 +57,13 @@ Save [example.csv](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/pl
 **PowerShell**
 
 ~~~powershell
-Get-Content -Raw .\example.csv | node .\convert.mjs | npx.cmd -y gpsr-mcp@0.3.4 --stdin
+Get-Content -Raw .\example.csv | node .\convert.mjs | npx.cmd -y gpsr-mcp@0.3.6 --stdin
 ~~~
 
 **macOS or Linux**
 
 ~~~sh
-node convert.mjs < example.csv | npx -y gpsr-mcp@0.3.4 --stdin
+node convert.mjs < example.csv | npx -y gpsr-mcp@0.3.6 --stdin
 ~~~
 
 Check the output before using your data. `mug-01` lacks all three EU responsible person contact fields. For `bag-02`, manufacturer location needs confirmation. Both rows need a safety information review.
