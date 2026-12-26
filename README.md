@@ -43,7 +43,7 @@ Did someone leave the address off the listing? Did your export drop a column? If
 **Run a free check before the shipment leaves your supplier.** No account, API key or store login required. With Node.js 22+ and npm, copy this command into a terminal.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --demo
+npx -y gpsr-mcp@0.3.6 --demo
 ~~~
 
 The demo uses a fictional mug. It finds **three missing contact fields and one safety question**. The first run may download dependencies. After installation the check runs locally.
@@ -188,7 +188,7 @@ New customers can try the service with no series limit or series surcharge durin
 **If you check just one item today, start with the one shipping tomorrow.** Run the demo, then try the same check on your own worksheet while you still have time to make changes.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --demo
+npx -y gpsr-mcp@0.3.6 --demo
 ~~~
 
 ## 中文说明
@@ -238,7 +238,7 @@ Before you source, design or list a product for the EU, check which rules may ap
 **发货前，让您的 AI 助手免费做一次上架资料检查。** 无需注册，无需 API 密钥，无需购买服务。装有 Node.js 22 或更高版本和 npm，就能用下面的命令试跑。
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --demo
+npx -y gpsr-mcp@0.3.6 --demo
 ~~~
 
 [先看检查报告](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/report.json) · [下载示例表格](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [接入 AI 助手](#connect-an-ai-assistant-with-npm)
@@ -357,7 +357,7 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 **如果今天只检查一件商品，就选明天要发货的那一款。** 趁您还有时间修改页面和包装，先查一遍。
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --demo
+npx -y gpsr-mcp@0.3.6 --demo
 ~~~
 
 ## Setup and developer guide · 安装与开发者指南
@@ -414,7 +414,7 @@ npx skills add outsmall/gpsr-mcp --skill gpsr-listing-check
 Already connected? Call `review_listing_fields` with the [example input](https://github.com/outsmall/gpsr-mcp/blob/main/examples/input.json). For a local program, read the JSON input and output schemas without starting a session.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --schema
+npx -y gpsr-mcp@0.3.6 --schema
 ~~~
 
 ## Connect an AI assistant with npm
@@ -495,7 +495,7 @@ Use Node.js 22+ and a client that supports local MCP servers. Merge this entry i
 For your own data, save the [sample input](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/examples/input.json) as input.json and adapt it. Use the following in bash. Input stays local after installation. Invalid input returns a nonzero exit code without echoing your rows.
 
 ~~~sh
-npx -y gpsr-mcp@0.3.4 --stdin < input.json
+npx -y gpsr-mcp@0.3.6 --stdin < input.json
 ~~~
 
 ## Agent reference
