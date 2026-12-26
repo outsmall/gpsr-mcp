@@ -219,7 +219,7 @@ Before you source, design or list a product for the EU, check which rules may ap
 
 ### GPSR MCP｜在商品被拒绝上架之前，先找出问题
 
-**本地查 1–100 条商品，无需 AI 账号或 MCP 客户端。** 下载[匿名表格模板](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv)和[转换工具](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs)，保留文件名，放在同一文件夹，按[示例命令](#check-a-csv-locally)试跑。请先把店铺表格整理成模板格式。填 1 表示商品页面已有该信息，填 0 表示已核实缺失。导出表缺列时，请先核实商品页面，暂时无法确认的行留待复核。无需上传店铺原表。
+**本地查 1–100 条商品，无需 AI 账号或 MCP 客户端。** 下载[匿名表格模板](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/example.csv)和[转换工具](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.4/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs)，保留文件名，放在同一文件夹，按[示例命令](#check-a-csv-locally)试跑。请先把店铺表格整理成模板格式。填 1 表示商品页面已有该信息，填 0 表示已核实缺失。导出表缺列时，请先核实商品页面，暂时无法确认的行留待复核。无需上传店铺原表。 例如 500 条可分五批，每批 100 条，保留匿名编号以便回填。本地合成测试处理了 500 行，保留全部编号，334 行存在待复核的字段缺口。结果随输入而变，字段检查不代表合规批准。
 
 **还没接入 MCP？** [在浏览器里免费检查自己的商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)。填写商品通用名称、用途和主要材料，无需注册或上传文件。请只填写公开信息。
 
