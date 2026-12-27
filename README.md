@@ -54,6 +54,8 @@ The demo uses a fictional mug. It finds **three missing contact fields and one s
 
 ## Connect an AI client
 
+Search the Claude connector directory for **Free EU Product Compliance Check** by **XIAOCHU COMPLIANCE**. The [Claude guide](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide.md) explains manual connection when needed.
+
 Use the setup guide for your client. The guides distinguish remote MCP connection from marketplace installation and review status.
 
 [Claude](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide.md) · [Claude 中文](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide-zh.md) · [Qwen Work](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/qwen-work.md) · [Kimi Work](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-work-en.md) · [Kimi Work 中文](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-work-zh.md) · [Kimi Code](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-code-combined.md) · [MiniMax Code](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/minimax-code.md) · [Spark workflow](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/spark-workflow.md)
