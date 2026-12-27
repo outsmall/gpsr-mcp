@@ -52,6 +52,12 @@ The demo uses a fictional mug. It finds **three missing contact fields and one s
 
 [See a two-product report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.6/examples/report.json) · [Try the sample spreadsheet](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.6/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Set up Claude Code](#check-a-spreadsheet-in-claude-code)
 
+## Connect an AI client
+
+Use the setup guide for your client. The guides distinguish remote MCP connection from marketplace installation and review status.
+
+[Claude](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide.md) · [Claude 中文](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide-zh.md) · [Qwen Work](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/qwen-work.md) · [Kimi Work](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-work-en.md) · [Kimi Work 中文](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-work-zh.md) · [Kimi Code](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/kimi-code-combined.md) · [MiniMax Code](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/minimax-code.md) · [Spark workflow](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/spark-workflow.md)
+
 ## Check a CSV locally
 
 Save [example.csv](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.6/plugins/gpsr/skills/check-gpsr-sheet/example.csv) and [convert.mjs](https://raw.githubusercontent.com/outsmall/gpsr-mcp/v0.3.6/plugins/gpsr/skills/check-gpsr-sheet/convert.mjs) together, keeping both names. Review the converter before running it. With Node.js 22+ and npm, open that folder in a terminal. The first run may download the pinned npm package and dependencies.
