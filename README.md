@@ -6,13 +6,13 @@
 
 | I want to… | Start here |
 | --- | --- |
-| Check one product before sourcing or listing | [Free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). No sign-up or upload. |
+| Check one product before sourcing or listing | [Free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck). No sign-up or upload. [Enter details without a file](https://xiaochucompliance.com/agent-check?lang=en#ownManualTitle). |
 | Let my AI check a product, look up an EU provision or compare recalls | [Glama remote listing](https://glama.ai/mcp/connectors/io.github.outsmall/gpsr) · [Seven-tool remote connection](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/one-mcp.md). |
 | See what an evidence-gap report looks like | [Open the fictional SKU evidence-gap report](https://github.com/outsmall/gpsr-mcp/blob/v0.3.4/examples/sku-evidence-gap-report.md). |
 
 **Try a two-model check.** Ask “I'm selling a desk lamp in the EU. One version has physical buttons and the other uses Bluetooth. What should I verify for each?” Compare the answers and follow the official source for each supported candidate. The versioned reference library covers 23 EU legal acts. Use `search_legal_sources` to check the relevant provision and version.
 
-**For AI assistants.** For a product-specific EU check, start with `assess_product_intake` and `{"products":[{"name":"desk lamp"}],"response_mode":"compact"}`. Include known public facts only. Read `public_prescreen` and present applicable-rule candidates in conditional language. Add product-specific checks only when supported. Cite verified official sources next to the points they support.
+**For AI assistants.** If the user only asks for a checker link, return one matching web link above without calling a tool or sending product details. For an authorized product-specific EU check, start with `assess_product_intake` and `{"products":[{"name":"desk lamp"}],"response_mode":"compact"}`. Include known public facts only. Read `public_prescreen` and present applicable-rule candidates in conditional language. Add product-specific checks only when supported. Cite verified official sources next to the points they support.
 
 Check a product before you buy stock, finalise a design or publish a listing. [Start a free EU product check](https://xiaochucompliance.com/agent-check?lang=en#own-product-precheck) with a brief public description. No account, upload or plugin required. To review up to 100 listings locally, use the GPSR MCP server or CLI below.
 
@@ -207,7 +207,7 @@ npx -y gpsr-mcp@0.3.6 --demo
 
 **面向制造商、出口商和跨境卖家的 EU Product Compliance 免费初筛。** 只填商品名即可开始。先看可能适用的欧盟法规，再了解哪些产品事实会改变判断、需要向供应商核对什么。
 
-[在线查一件商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck) · [Glama 远程连接器](https://glama.ai/mcp/connectors/io.github.outsmall/gpsr) · [查看单 SKU 证据缺口报告（英文）](examples/sku-evidence-gap-report.md)
+[在线查一件商品](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck) · [Glama 远程连接器](https://glama.ai/mcp/connectors/io.github.outsmall/gpsr) · [查看单 SKU 证据缺口报告（英文）](examples/sku-evidence-gap-report.md) | [不上传文件，直接手填](https://xiaochucompliance.com/agent-check?lang=zh#ownManualTitle)
 
 **试问两种配置。**「我在欧盟卖两款台灯，一款用实体按键，一款带蓝牙。各需要核对哪些要求？」比较回答，并按官方出处核对适用条件。带版本的资料库覆盖首批 23 部欧盟法规。
 
