@@ -382,6 +382,9 @@ Expect three missing EU responsible person fields and one safety question. Missi
 
 ## Check a spreadsheet in Claude Code
 
+For the remote seven-tool connector, see the [English Claude guide](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide.md) or [中文指南](https://github.com/outsmall/dsh-plugin-xc-compliance/blob/main/docs/claude-connector-guide-zh.md). The public read-only endpoint needs no authentication.
+
+
 [Open the sample CSV](https://raw.githubusercontent.com/outsmall/gpsr-mcp/main/plugins/gpsr/skills/check-gpsr-sheet/example.csv) · [Review the plugin](https://github.com/outsmall/gpsr-mcp/tree/main/plugins/gpsr)
 
 Replace the two example rows with anonymous references and field-presence flags. Use 1 for present and 0 for absent. Do not paste names, addresses or raw shop exports. Unknown manufacturer location stays unknown.
