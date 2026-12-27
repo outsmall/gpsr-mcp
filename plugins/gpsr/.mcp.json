@@ -4,8 +4,12 @@
       "command": "npx",
       "args": [
         "-y",
-        "gpsr-mcp@0.3.4"
+        "gpsr-mcp@0.3.6"
       ]
+    },
+    "xiaochu-combined": {
+      "type": "http",
+      "url": "https://xiaochucompliance.com/mcp/combined"
     }
   }
 }

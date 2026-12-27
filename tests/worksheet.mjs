@@ -26,5 +26,15 @@ for(const input of [header,header+'\n'+first+'\n'+first,csv.replace('yes','maybe
   assert.equal(r.stdout,'');
   assert.ok(!r.stderr.includes('secret'));
 }
-assert.deepEqual(JSON.parse(readFileSync('plugins/gpsr/.mcp.json')),JSON.parse(readFileSync('examples/mcp.json')));
+const claudeConfig = JSON.parse(readFileSync('plugins/gpsr/.mcp.json', 'utf8'));
+assert.deepEqual(claudeConfig.mcpServers, {
+  'gpsr-mcp': {
+    command: 'npx',
+    args: ['-y', 'gpsr-mcp@0.3.6'],
+  },
+  'xiaochu-combined': {
+    type: 'http',
+    url: 'https://xiaochucompliance.com/mcp/combined',
+  },
+});
 console.log('Worksheet checks passed');

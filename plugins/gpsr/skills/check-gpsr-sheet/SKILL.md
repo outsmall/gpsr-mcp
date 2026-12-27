@@ -25,3 +25,7 @@ For a GPSR compliance check on a CSV or TSV, use only a local, anonymised presen
 - Split validated rows into groups of at most 100 BEFORE conversion or tool calls. Repeat the header in each worksheet. For 201 rows use 100 + 100 + 1. Merge by ref, verify each ref appears once, total rowsWithGaps, and report unresolved or failed rows separately. Do not report a partial run as complete.
 
 批量检查时只使用脱敏字段标记表。缺列先核实，每批最多 100 行，按唯一编号合并，单列待确认行。
+
+## Public product research
+
+When the user asks a general EU product compliance question, use the xiaochu-combined tools if connected. Select the relevant public tool for legal sources, historical alerts, product intake, checklist or annual estimate. Keep the local review_listing_fields workflow for anonymous worksheets. Use only public generic product details with the remote service. Treat results as preliminary and verify current sources.
