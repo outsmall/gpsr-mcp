@@ -185,7 +185,7 @@ Confirm the grouping before you sign. Substantial changes in design, intended us
 | 3 years | US$316 | US$0.29 |
 | 5 years | US$396 | **US$0.22** |
 
-Standard includes EU Responsible Person services, a document gap review, compliance document storage, receipt and forwarding of regulatory correspondence and [online authorisation checks](https://xiaochucompliance.com/verify?lang=en). Each paid plan includes one draft EU Declaration of Conformity for an eligible product. The manufacturer reviews and signs it.
+Standard includes EU Responsible Person services, a document gap review, compliance document storage, receipt and forwarding of regulatory correspondence and [online authorisation checks](https://xiaochucompliance.com/verify?lang=en). All three formal plans include free self-service AI drafting within 100 confirmed eligible product families. Standard, Pro and Pro Max include AI guidance for customer-drafted applicable declarations and human review for up to 3, 10 and 20 declarations per term, respectively. Pro Max also includes preparation of one complete technical documentation set. [Request a staff-reviewed quote](https://xiaochucompliance.com/app?lang=en).
 
 Daily figures are rounded equivalents of term prices. The agreement confirms scope and fees. See the [current plans](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing) for details.
 
@@ -354,7 +354,7 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 | 3 年 | 316 美元 | 0.29 美元 |
 | 5 年 | 396 美元 | **0.22 美元** |
 
-正式标准服务包括 GPSR 欧盟责任人服务、产品合规资料缺项检查、合规文件保存、监管来函接收及转交，以及[授权关系在线查询](https://xiaochucompliance.com/verify?lang=zh)。每个正式套餐还含一份适用产品的欧盟符合性声明（DoC）草稿，由制造商审核并签署。
+正式标准服务包括 GPSR 欧盟责任人服务、产品合规资料缺项检查、合规文件保存、监管来函接收及转交，以及[授权关系在线查询](https://xiaochucompliance.com/verify?lang=zh)。三个正式套餐均包含最多 100 个审核确认适用的产品系列内免费 AI 自助起草。标准版、Pro 和 Pro Max 每个服务期分别包含 3、10、20 份适用声明的 AI 指导客户起草及人工复核。Pro Max 另含 1 套完整技术文档编制。[进入客户工作台提交资料，由人工审核报价](https://xiaochucompliance.com/app?lang=zh)。
 
 每日价格为套餐总价的折算结果，实际按服务期限报价。产品范围和服务内容以合同确认为准。
 
