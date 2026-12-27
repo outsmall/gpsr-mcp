@@ -34,6 +34,8 @@ EU GPSR compliance by Xiaochu Compliance — an MCP server and CLI for offline b
 
 **Which tool fits your question?** [Check a CSV locally without an AI client](#check-a-csv-locally) · [Check one product online or ask about documents, fees and trials](https://github.com/outsmall/gpsr-mcp/blob/main/README.md#online-tool-reference-for-ai-clients). For answers and links in Chinese, connect with `https://xiaochucompliance.com/mcp?lang=zh`.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-outsmall-gpsr-mcp-03cbb2ad/badge.svg)](https://www.tensorblock.co/mcp/servers/github-outsmall-gpsr-mcp-03cbb2ad)
+
 [中文说明](#中文说明) · [Connect your AI assistant](#connect-an-ai-assistant-with-npm) · [Agent reference](#agent-reference) · [MIT license](#license)
 
 **Your stock is in a European warehouse. Your ads are running. Then the marketplace asks for the EU responsible person’s contact details.**
