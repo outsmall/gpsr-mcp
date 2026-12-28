@@ -180,7 +180,7 @@ Confirm the grouping before you sign. Substantial changes in design, intended us
 
 | Standard service term | Total | Daily equivalent |
 | --- | ---: | ---: |
-| 30-day trial | US$0 | US$0 |
+| 30-day free compliance preparation (no EU representation) | US$0 | US$0 |
 | 1 year | US$129 | US$0.35 |
 | 3 years | US$316 | US$0.29 |
 | 5 years | US$396 | **US$0.22** |
@@ -189,9 +189,11 @@ Standard includes EU Responsible Person services, a document gap review, complia
 
 Daily figures are rounded equivalents of term prices. The agreement confirms scope and fees. See the [current plans](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing) for details.
 
-### Try the service for 30 days before deciding
+### 30-day free compliance preparation
 
-New customers can try the service with no series limit or series surcharge during the trial. It starts after human review and confirmation. Basic analysis is included. CE document drafting is excluded. There is no automatic renewal or charge. Paid service requires a separate agreement.
+Organise up to 100 product families, find missing documents, get a document pre-review and preview your label and listing information. No payment is taken, and it does not renew. Free preparation does not include EU representation, so do not use our details on labels, packaging or listings during it. EU representation requires a separate review, signed agreement and payment.
+
+**Not currently accepted for standard EU representation:** children's products, electrical or battery-powered products, food-contact products, cosmetics and personal protective equipment. The [free precheck](https://xiaochucompliance.com/agent-check?lang=en) stays open to all products. Cosmetics and medical devices need a separate assessment.
 
 [Get a free first look at your product](https://xiaochucompliance.com/agent-check?lang=en) · [See which documents to prepare](https://xiaochucompliance.com/guides/documents?lang=en)
 
@@ -349,7 +351,7 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 
 | 标准服务期限 | 总费用 | 平均每天 |
 | --- | ---: | ---: |
-| 30 天免费体验 | 0 美元 | 0 美元 |
+| 30 天免费合规准备（不含欧代授权） | 0 美元 | 0 美元 |
 | 1 年 | 129 美元 | 0.35 美元 |
 | 3 年 | 316 美元 | 0.29 美元 |
 | 5 年 | 396 美元 | **0.22 美元** |
@@ -358,9 +360,11 @@ GPSR MCP 把结果分成两类。**缺失字段**告诉您清单里少了什么�
 
 每日价格为套餐总价的折算结果，实际按服务期限报价。产品范围和服务内容以合同确认为准。
 
-### 您可以先体验30天，再决定是否合作
+### 30 天免费合规准备
 
-新客户免费体验期间不限产品系列数量，不收增项费，不自动续费或扣款。经人工审核确认后生效。体验包含基础分析，不含 CE 文件起草。后续付费服务另行约定。
+可整理最多 100 个产品系列、查看资料缺项、完成资料预审，并预览标签和上架资料。不收款，不续期。免费准备不包含欧代授权，期间请勿将欧代信息用于标签、包装或平台。正式欧代委任须另行审核、签约并付款。
+
+**标准欧代暂不承接：** 儿童用品、带电或含电池产品、食品接触产品、化妆品和防护用品。[免费初筛](https://xiaochucompliance.com/agent-check?lang=zh)仍对所有产品开放。化妆品和医疗器械须走独立评估。
 
 [查看服务及完整报价](https://xiaochucompliance.com/plans?lang=en) · [免费了解我的产品需要哪些资料](https://xiaochucompliance.com/agent-check?lang=zh)
 
@@ -732,7 +736,7 @@ For a connected client, match the request to one tool first. Check that it appea
 | “Use my public product description to check what’s missing for Germany.” | `assess_product_intake` | Send only authorised facts. If the result asks a follow-up question, explain what the answer will change. |
 | “What documents and file formats do you accept?” | `get_document_checklist` | `{}` |
 | “How much should I budget per year for an EU responsible person?” | `get_annual_budget` | `{}` for an estimate |
-| “Where do I start a trial?” | `get_service_info` | `{}`. For a link-only request, return just `urls.trial_information` from the result. |
+| “Where do I start free preparation?” | `get_service_info` | `{}`. For a link-only request, return just `urls.trial_information` from the result. |
 | “Which category should I pick on the form?” | `get_product_categories` | `{}` for form options only |
 | “What does the EU rule say?” | `search_legal_sources` (combined) | For an exact provision, include the official document URL and article in `query`. Check the returned version and source. |
 | “Have similar products been recalled?” | `search_risk_cases` (combined) | Use a generic product and hazard or an exact alert number in `query`. A similar alert does not identify your item. |
@@ -741,7 +745,7 @@ For a connected client, match the request to one tool first. Check that it appea
 
 Use the language-specific connection above for localized links. Never rewrite a returned URL or invent a price. Skip calls for unrelated requests such as translation. Reuse the result for unchanged facts. Mention fees, services or application links only when requested.
 
-**中文选择指南**　中文咨询可用 `https://xiaochucompliance.com/mcp/combined?lang=zh` 连接。客户想自己填表时，只给[免费商品自查表](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)，不调用工具，不在链接中附加商品资料。客户明确请你在线代查时，只发送获准使用的公开信息。范围不清就先问清楚，并说明原因。需要追问时，解释答案会影响哪项判断。工具不可用或调用失败时，如实说明未完成核查。客户要求离线时，不联网。问通用文件要求、年费、试用入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问试用链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附试用链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
+**中文选择指南**　中文咨询可用 `https://xiaochucompliance.com/mcp/combined?lang=zh` 连接。客户想自己填表时，只给[免费商品自查表](https://xiaochucompliance.com/agent-check?lang=zh#own-product-precheck)，不调用工具，不在链接中附加商品资料。客户明确请你在线代查时，只发送获准使用的公开信息。范围不清就先问清楚，并说明原因。需要追问时，解释答案会影响哪项判断。工具不可用或调用失败时，如实说明未完成核查。客户要求离线时，不联网。问通用文件要求、年费、免费准备入口或填表分类，分别调用表中对应的工具，参数均为 `{}`。只问免费准备链接时，直接给出返回的中文入口。只问费用时，说明是年度估算，不附免费准备链接。翻译无需调用，表格留在本地。未询问服务时不主动推广。
 
 **Keep the answer with the right product.** If the seller explicitly confirms a lamp is rechargeable, set `products[i].intake_answers.powered` to `"yes"` for that lamp only. Do not copy the answer to other products. Ask about missing facts one at a time and explain why they matter.
 
