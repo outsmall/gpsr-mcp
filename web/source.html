@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--CSP-->
+<title>Free GPSR listing check and label text</title>
+<meta name="description" content="Check an Amazon, Shopify or Etsy product file for missing GPSR manufacturer and EU responsible person details. The file stays in your browser.">
+<style>
+:root{--ink:#17233a;--soft:#54607a;--line:#d5dbe6;--bg:#f5f7fa;--blue:#1a4fc4;--red:#a62b1f;--amber:#7a5200;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main,header{max-width:920px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:4px;color:var(--soft);font-size:14px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:28px 0 12px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0 0 6px}
+h3{font-size:16px;margin:24px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft)}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin:24px 0}
+button,.button{display:inline-block;font:inherit;font-weight:600;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:9px 18px;cursor:pointer;text-decoration:none}
+button.quiet,.button.quiet{background:#fff;color:var(--blue);border-color:var(--line)}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.drop{border:2px dashed #9fb0cd;border-radius:10px;padding:28px 20px;text-align:center;background:var(--bg);margin:16px 0}
+.drop.over{border-color:var(--blue);background:#eaf0ff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid #aab5c8;border-radius:7px;background:#fff;color:inherit}
+textarea{min-height:76px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:700;padding:0;margin-top:16px}
+.checks label{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin:4px 14px 4px 0}
+.checks input{width:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:28px}
+.gap{color:var(--red);font-weight:600}.maybe{color:var(--amber);font-weight:600}
+.offer{border:2px solid var(--blue);border-radius:10px;padding:18px 20px;margin:24px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:8px 0 12px}
+ol{padding-left:22px;margin:6px 0}li{margin:4px 0;max-width:68ch}
+.error{color:var(--red);font-weight:600}
+footer{max-width:920px;margin:0 auto 48px;padding:0 20px;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span data-t="brand"></span><button class="quiet" id="language" type="button"></button></header>
+<main>
+<h1 data-t="h1"></h1>
+<p data-t="intro"></p>
+<section>
+  <h2 data-t="checkTitle"></h2>
+  <p class="soft" data-t="checkIntro"></p>
+  <label for="place" data-t="place"></label>
+  <select id="place"><option value="unknown" data-t="placeUnknown"></option><option value="outside-eu" data-t="placeOutside"></option><option value="eu" data-t="placeInside"></option></select>
+  <div class="drop" id="drop">
+    <p data-t="drop" style="margin-inline:auto"></p>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm" hidden>
+    <div class="row" style="justify-content:center"><button type="button" id="choose" data-t="choose"></button><button type="button" class="quiet" id="sample" data-t="sample"></button><button type="button" class="quiet" id="template" data-t="template"></button></div>
+  </div>
+  <div id="result" aria-live="polite"></div>
+</section>
+<section>
+  <h2 data-t="labelTitle"></h2>
+  <p class="soft" data-t="labelIntro"></p>
+  <form id="label">
+    <div class="grid">
+      <fieldset><legend data-t="maker"></legend>
+        <label for="mn" data-t="name"></label><input id="mn" autocomplete="off">
+        <label for="mp" data-t="postal"></label><input id="mp" autocomplete="off">
+        <label for="me" data-t="electronic"></label><input id="me" autocomplete="off"></fieldset>
+      <fieldset><legend data-t="rp"></legend>
+        <label for="rn" data-t="name"></label><input id="rn" autocomplete="off">
+        <label for="rp" data-t="postal"></label><input id="rp" autocomplete="off">
+        <label for="re" data-t="electronic"></label><input id="re" autocomplete="off"></fieldset>
+      <fieldset><legend data-t="product"></legend>
+        <label for="pn" data-t="productName"></label><input id="pn" autocomplete="off">
+        <label for="pi" data-t="batch"></label><input id="pi" autocomplete="off"></fieldset>
+      <fieldset style="grid-column:1/-1"><legend data-t="warnings"></legend>
+        <label for="wt" data-t="warningText"></label><textarea id="wt"></textarea></fieldset>
+    </div>
+    <fieldset class="checks" id="languages"><legend data-t="languages"></legend></fieldset>
+  </form>
+  <h3 data-t="preview"></h3>
+  <pre id="labelText"></pre>
+  <div id="labelNote"></div>
+  <button type="button" id="copyLabel" data-t="copy"></button>
+</section>
+</main>
+<footer><p data-t="limits"></p><p><a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng#art_19" data-t="law" rel="noopener"></a></p></footer>
+<script type="module">
+/*CORE*/
+const UI = {
+  en: {
+    brand: 'Xiaochu Compliance', other: '中文', h1: 'Find the products missing GPSR details',
+    intro: 'Open your Amazon, Shopify, Etsy or supplier product file. You get a list of what is blank for each product, and what to do next. Free, no sign-up.',
+    checkTitle: 'Check a product file', checkIntro: 'Your file is read in this browser. It is not uploaded, and this page cannot send data anywhere.',
+    place: 'Where are the manufacturers based?', placeUnknown: 'Not sure, or it varies', placeOutside: 'All outside the EU', placeInside: 'All inside the EU',
+    drop: 'Drop a CSV or Excel file here, up to 20 MB', choose: 'Choose a file', sample: 'See an example', template: 'Download a blank template',
+    checked: r => `${r.rowsChecked.toLocaleString('en')} ${r.rowsChecked === 1 ? 'product row' : 'product rows'} checked in ${r.file}`, needs: n => n === 1 ? '1 row has blank details' : `${n.toLocaleString('en')} rows have blank details`, noGaps: 'No blank contact or product details in the columns found',
+    detail: 'Detail', blank: 'Blank rows', conditional: 'Blank, needed if the manufacturer is outside the EU', examples: 'Examples',
+    absent: 'Not in this file, so not checked:', combined: 'These columns hold several details in one. Check each is there:', unclear: 'Column meaning unclear, so not used:',
+    attestation: h => `“${h}” is a declaration. It does not replace warning text where warnings are needed.`,
+    next: 'What to do next', download: 'Download the full list', supplier: 'Message to your supplier', copy: 'Copy', copied: 'Copied',
+    ask: ['Hello,', 'We are completing the EU product safety details for our listings. Please send us, for each product you make for us:', 'Please also tell us the country where the manufacturer is established. Thank you.'],
+    warnings: 'Warnings', warningAsk: 'Any warnings and safety instructions, and the languages available',
+    offerTitle: 'No EU responsible person yet?', offer: 'Xiaochu Compliance, which made this tool, offers the service for eligible low-risk products. The one-year Standard plan is US$129. We review your products before anything is signed.',
+    plans: 'See plans and what is covered', precheck: 'Check one product for free',
+    other2: 'Want to know which other EU rules may apply?',
+    labelTitle: 'Write the contact text for your label', labelIntro: 'Fill in what you have. The text updates as you type and stays in this browser.',
+    maker: 'Manufacturer', rp: 'EU responsible person', name: 'Name or trade name', postal: 'Postal address', electronic: 'Email or website',
+    product: 'Product', productName: 'Product name', batch: 'Type, batch or serial number', warningText: 'Warning text, already translated for the country of sale',
+    languages: 'Heading languages', preview: 'Your text', blankLabel: 'Still blank:', mandate: 'Use a responsible person\'s details only after they have agreed in writing to cover this product. If an EU importer brings the product in, add the importer\'s name, postal address and email or website too.',
+    limits: 'This page checks whether details are present. It does not confirm that they are correct, that anyone has agreed to act as responsible person, or that a product complies.', law: 'Regulation (EU) 2023/988, Article 19', reading: 'Reading the file…'
+  },
+  zh: {
+    brand: '霄楚合规', other: 'English', h1: '找出缺少 GPSR 信息的商品',
+    intro: '打开亚马逊、Shopify、Etsy 或供应商的商品表，看每个商品缺什么、下一步怎么做。免费，无需注册。',
+    checkTitle: '检查商品表', checkIntro: '文件只在当前浏览器里读取，不会上传，本页也无法向外发送数据。',
+    place: '制造商在哪里？', placeUnknown: '不确定，或各不相同', placeOutside: '全部在欧盟以外', placeInside: '全部在欧盟境内',
+    drop: '把 CSV 或 Excel 文件拖到这里，最大 20 MB', choose: '选择文件', sample: '看示例', template: '下载空白模板',
+    checked: r => `已检查 ${r.file} 中的 ${r.rowsChecked} 行商品`, needs: n => `${n} 行有空缺`, noGaps: '在找到的列里，联系信息和商品信息没有空缺',
+    detail: '信息', blank: '空缺行数', conditional: '为空，制造商在欧盟以外时需要', examples: '例如',
+    absent: '文件里没有这些列，未检查：', combined: '以下列把多项信息放在一起，请逐项核对：', unclear: '列名含义不明，未使用：',
+    attestation: h => `“${h}”是声明，需要警示时不能代替警示文字。`,
+    next: '下一步', download: '下载完整清单', supplier: '发给供应商的消息', copy: '复制', copied: '已复制',
+    ask: ['您好，', '我们正在补充欧盟商品页的产品安全信息。请按每款供货商品提供：', '另请告知制造商设在哪个国家。谢谢。'],
+    warnings: '警示', warningAsk: '警示和安全说明，以及已有哪些语言版本',
+    offerTitle: '还没有欧盟责任人？', offer: '本工具由霄楚合规制作，我们为符合条件的低风险商品提供欧盟责任人服务。标准版一年 880 元，签约前由人工审核商品。',
+    plans: '查看套餐和服务范围', precheck: '免费查一件商品',
+    other2: '想知道还可能涉及哪些欧盟法规？',
+    labelTitle: '生成标签上的联系信息', labelIntro: '有什么填什么。文字随输入更新，只留在当前浏览器里。',
+    maker: '制造商', rp: '欧盟责任人', name: '名称或商号', postal: '邮寄地址', electronic: '邮箱或网址',
+    product: '商品', productName: '商品名称', batch: '型号、批次或序列号', warningText: '警示文字（请填写销售国语言的译文）',
+    languages: '标题语言', preview: '标签文字', blankLabel: '尚未填写：', mandate: '对方书面同意覆盖该商品后，才能使用其责任人信息。如果由欧盟进口商进口，还要加上进口商的名称、邮寄地址，以及邮箱或网址。',
+    limits: '本页只检查信息是否存在，不确认内容是否正确、是否有人同意担任责任人，也不代表商品合规。', law: '欧盟第 2023/988 号条例第 19 条', reading: '正在读取文件…'
+  }
+};
+const HEADINGS = {
+  en: ['English', 'Manufacturer', 'EU Responsible Person', 'Product', 'Type, batch or serial number', 'Warning'],
+  de: ['Deutsch', 'Hersteller', 'Verantwortliche Person in der EU', 'Produkt', 'Typ, Chargen- oder Seriennummer', 'Warnhinweis'],
+  fr: ['Français', 'Fabricant', 'Personne responsable dans l’UE', 'Produit', 'Type, numéro de lot ou de série', 'Avertissement'],
+  it: ['Italiano', 'Fabbricante', 'Persona responsabile nell’UE', 'Prodotto', 'Tipo, numero di lotto o di serie', 'Avvertenza'],
+  es: ['Español', 'Fabricante', 'Persona responsable en la UE', 'Producto', 'Tipo, número de lote o de serie', 'Advertencia'],
+  nl: ['Nederlands', 'Fabrikant', 'Verantwoordelijke persoon in de EU', 'Product', 'Type-, partij- of serienummer', 'Waarschuwing'],
+  pl: ['Polski', 'Producent', 'Osoba odpowiedzialna w UE', 'Produkt', 'Typ, numer partii lub serii', 'Ostrzeżenie']
+};
+const $ = id => document.getElementById(id);
+let lang = new URLSearchParams(location.search).get('lang') ?? (navigator.language.startsWith('zh') ? 'zh' : 'en');
+if (!UI[lang]) lang = 'en';
+let current = null, failure = null;
+
+function el(tag, options = {}, ...children) {
+  const { cls, ...props } = options, node = Object.assign(document.createElement(tag), props);
+  if (cls) node.className = cls;
+  node.append(...children);
+  return node;
+}
+const link = (path, content, text, cls) => el('a', { cls, href: siteLink(path, lang, 'web_tool', content), target: '_blank', rel: 'noopener' }, text);
+function save(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  el('a', { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function copy(button, source) {
+  try { await navigator.clipboard.writeText(source.textContent); } catch {
+    const range = document.createRange();
+    range.selectNodeContents(source);
+    getSelection().removeAllRanges(); getSelection().addRange(range);
+    if (!document.execCommand('copy')) return;
+  }
+  button.textContent = UI[lang].copied;
+  setTimeout(() => { button.textContent = UI[lang].copy; }, 1500);
+}
+
+function supplierMessage(r) {
+  const t = UI[lang], asked = [...BASIC.filter(f => r.byField[f] || r.notInFile.includes(f)).map(f => LABELS[lang][f])];
+  if (r.advice.includes('safety')) asked.push(t.warningAsk);
+  return asked.length ? [t.ask[0], '', t.ask[1], ...asked.map(a => '- ' + a), '', t.ask[2]].join('\n') : '';
+}
+function showResult() {
+  const t = UI[lang], box = $('result');
+  box.replaceChildren();
+  if (failure) return box.append(el('p', { cls: 'error' }, ERRORS[lang][failure]));
+  if (!current) return;
+  const r = checkRows(current.sheet, { manufacturer: $('place').value }), label = f => LABELS[lang][f];
+  const affected = r.rowsWithGapsIfOutsideEU, fields = Object.entries(r.byField), conditional = fields.some(([, v]) => v.ifOutsideEU);
+  box.append(el('h3', { cls: affected ? 'gap' : '' }, affected ? t.needs(affected) : t.noGaps), el('p', { cls: 'soft' }, t.checked({ ...r, file: current.name })));
+  if (fields.length) {
+    const head = el('tr', {}, el('th', {}, t.detail), el('th', { cls: 'n' }, t.blank), ...(conditional ? [el('th', { cls: 'n' }, t.conditional)] : []), el('th', {}, t.examples));
+    const rows = fields.map(([f, v]) => el('tr', {}, el('td', {}, label(f)), el('td', { cls: 'n gap' }, v.missing || '–'),
+      ...(conditional ? [el('td', { cls: 'n maybe' }, v.ifOutsideEU || '–')] : []), el('td', { cls: 'soft' }, v.examples.join(', '))));
+    box.append(el('div', { cls: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
+  }
+  const notes = [];
+  if (r.notInFile.length) notes.push([t.absent, r.notInFile.map(label)]);
+  if (r.combinedColumns.length) notes.push([t.combined, r.combinedColumns]);
+  if (r.unclearColumns.length) notes.push([t.unclear, r.unclearColumns]);
+  for (const [title, items] of notes) box.append(el('p', { style: 'margin-top:14px' }, title + ' ' + items.join(lang === 'zh' ? '、' : ', ')));
+  if (r.attestationColumn) box.append(el('p', {}, t.attestation(r.attestationColumn)));
+  const download = el('button', { type: 'button' }, t.download);
+  download.onclick = () => save('gpsr-check.csv', reportCsv(r, lang));
+  box.append(el('p', { style: 'margin-top:18px' }, download), el('h3', {}, t.next), el('ol', {}, ...advice(r.advice, lang).map(s => el('li', {}, s))));
+  const offer = r.responsibleGap
+    ? [el('h2', {}, t.offerTitle), el('p', {}, t.offer), el('div', { cls: 'row' }, link('/plans', 'responsible_person', t.plans, 'button'), link('/agent-check#own-product-precheck', 'precheck', t.precheck, 'button quiet'))]
+    : [el('h2', {}, t.other2), el('div', { cls: 'row' }, link('/agent-check#own-product-precheck', 'precheck', t.precheck, 'button'))];
+  box.append(el('div', { cls: 'offer' }, ...offer));
+  const message = supplierMessage(r);
+  if (message) {
+    const text = el('pre', {}, message), button = el('button', { type: 'button', cls: 'quiet' }, t.copy);
+    button.onclick = () => copy(button, text);
+    box.append(el('h3', {}, t.supplier), text, button);
+  }
+}
+async function open(file) {
+  current = null; failure = null;
+  $('result').replaceChildren(el('p', { cls: 'soft' }, UI[lang].reading));
+  try {
+    if (file.size > LIMITS.bytes) throw new SheetError('too-large');
+    const sheet = await readSheet(new Uint8Array(await file.arrayBuffer()), file.name);
+    checkRows(sheet);
+    current = { sheet, name: file.name };
+  } catch (error) {
+    failure = error instanceof SheetError ? error.code : 'no-columns';
+  }
+  showResult();
+}
+function showLabel() {
+  const t = UI[lang], value = id => $(id).value.trim(), chosen = [...$('languages').querySelectorAll('input:checked')].map(i => i.value);
+  const title = n => [...new Set((chosen.length ? chosen : ['en']).map(l => HEADINGS[l][n]))].join(' / ');
+  const block = (n, ids) => ids.some(value) ? title(n) + ':\n' + ids.map(value).filter(Boolean).join('\n') : '';
+  $('labelText').textContent = [block(3, ['pn']), block(4, ['pi']), block(1, ['mn', 'mp', 'me']), block(2, ['rn', 'rp', 're']), block(5, ['wt'])].filter(Boolean).join('\n\n')
+    || `${title(1)}:\n…\n\n${title(2)}:\n…`;
+  const blank = [['mn', 'manufacturerName'], ['mp', 'manufacturerPostal'], ['me', 'manufacturerElectronic'], ['rn', 'responsibleName'], ['rp', 'responsiblePostal'], ['re', 'responsibleElectronic']].filter(([id]) => !value(id)).map(([, f]) => LABELS[lang][f]);
+  $('labelNote').replaceChildren(...(blank.length ? [el('p', {}, t.blankLabel + ' ' + blank.join(lang === 'zh' ? '、' : ', '))] : []), el('p', { cls: 'soft' }, t.mandate));
+  if (['rn', 'rp', 're'].every(id => !value(id)) && value('mn')) $('labelNote').append(el('p', {}, t.offerTitle + ' ', link('/plans', 'label_text', t.plans)));
+}
+function render() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = UI[lang][node.dataset.t];
+  document.title = UI[lang].h1 + ' | ' + UI[lang].brand;
+  $('language').textContent = UI[lang].other;
+  showResult(); showLabel();
+}
+
+for (const [code, [name]] of Object.entries(HEADINGS)) $('languages').append(el('label', {}, el('input', { type: 'checkbox', value: code, checked: ['en', 'de', 'fr'].includes(code) }), name));
+$('language').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; render(); };
+$('choose').onclick = () => $('file').click();
+$('file').onchange = event => { if (event.target.files[0]) open(event.target.files[0]); event.target.value = ''; };
+$('place').onchange = showResult;
+$('template').onclick = () => save('gpsr-template.csv', templateCsv(lang));
+$('sample').onclick = () => open(new File(['SKU,Product type,Image URL,Manufacturer name,Manufacturer postal address,Manufacturer email,Manufacturer country,EU responsible person name,EU responsible person address,EU responsible person email,Warnings\nBAG-RED,Tote bag,https://example.com/1.jpg,Example Bags Ltd,1 Example Road Shenzhen,hi@example.com,China,,,,\nBAG-BLUE,Tote bag,https://example.com/2.jpg,Example Bags Ltd,,hi@example.com,China,,,,\nVASE-01,Glass vase,https://example.com/3.jpg,Example Glas GmbH,Beispielweg 2 Berlin,info@example.com,Germany,,,,Fragile. Broken glass is sharp.\n'], 'example.csv'));
+$('label').oninput = showLabel;
+$('label').onsubmit = event => event.preventDefault();
+$('copyLabel').onclick = () => copy($('copyLabel'), $('labelText'));
+for (const type of ['dragover', 'dragleave', 'drop']) addEventListener(type, event => {
+  event.preventDefault();
+  $('drop').classList.toggle('over', type === 'dragover');
+  if (type === 'drop' && event.dataTransfer.files[0]) open(event.dataTransfer.files[0]);
+});
+render();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "gpsr-mcp",
-  "version": "0.3.6",
-  "description": "Free EU Product Compliance Check by Xiaochu Compliance. Start with a product name to find EU rules and evidence to check. The gpsr-mcp package audits GPSR listings locally. Connect the remote MCP for legal sources and historical Safety Gate alerts.",
+  "version": "0.4.0",
+  "description": "Check Amazon, Shopify, Etsy or Excel product files for missing GPSR manufacturer and EU responsible person details. Runs locally as a command or MCP server. By Xiaochu Compliance.",
   "author": "Xiaochu Compliance",
   "license": "MIT",
   "type": "module",
@@ -16,12 +16,14 @@
     "gpsr-mcp": "server.mjs"
   },
   "scripts": {
-    "test": "node test.mjs && node server.mjs --demo && node server.mjs --schema"
+    "test": "node test.mjs && node tests/sheet.mjs && node server.mjs --demo && node server.mjs --schema"
   },
   "files": [
+    "core.mjs",
     "server.mjs",
     "test.mjs",
     "README.md",
+    "README.zh.md",
     "skills",
     "examples"
   ],
@@ -54,7 +56,14 @@
     "review_listing_fields",
     "gpsr-compliance",
     "responsible-person",
-    "listing-audit"
+    "listing-audit",
+    "csv",
+    "excel",
+    "amazon-seller",
+    "shopify",
+    "etsy",
+    "authorised-representative",
+    "product-compliance"
   ],
   "homepage": "https://github.com/outsmall/gpsr-mcp#readme"
 }

@@ -2,7 +2,7 @@
   "name": "gpsr",
   "privacyPolicyUrl": "https://agent.xiaochucompliance.com/legal/privacy",
   "description": "Check EU product safety and GPSR listing gaps, research legal sources and safety alerts, and review anonymous worksheets with the local and remote MCP servers.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": {
     "name": "Xiaochu Compliance",
     "url": "https://xiaochucompliance.com/"
