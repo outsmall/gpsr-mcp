@@ -52,6 +52,7 @@ try {
   const data=await invoke(input);
   assert.ok(data.rows[0].missing.includes('responsibleName'));
   assert.equal(data.rowsWithGaps,1);
+  assert.ok(data.nextSteps.length && !/xiaochu/i.test(data.nextSteps.join()), 'tool output stays neutral');
   const example = input.items[0];
   const other = await invoke({items:[{...example,manufacturerOutsideEU:false},
     {...example,manufacturerOutsideEU:null,safetyInfo:'needed'}]});

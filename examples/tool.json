@@ -1,6 +1,6 @@
 {
   "name": "review_listing_fields",
-  "description": "Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields and human review prompts, never a legal verdict.",
+  "description": "Use for EU GPSR product listing audits. Find missing manufacturer, EU responsible person and safety fields across 1–100 anonymous rows. Send field names only. Returns missing fields, human review prompts and next steps, never a legal verdict.",
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -111,6 +111,12 @@
         "minimum": -9007199254740991,
         "maximum": 9007199254740991
       },
+      "nextSteps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
       "note": {
         "type": "string"
       },
@@ -121,6 +127,7 @@
     "required": [
       "rows",
       "rowsWithGaps",
+      "nextSteps",
       "note",
       "source"
     ],

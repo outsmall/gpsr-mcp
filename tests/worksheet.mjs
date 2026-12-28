@@ -30,7 +30,7 @@ const claudeConfig = JSON.parse(readFileSync('plugins/gpsr/.mcp.json', 'utf8'));
 assert.deepEqual(claudeConfig.mcpServers, {
   'gpsr-mcp': {
     command: 'npx',
-    args: ['-y', 'gpsr-mcp@0.3.6'],
+    args: ['-y', 'gpsr-mcp@0.4.0'],
   },
   'xiaochu-combined': {
     type: 'http',

@@ -26,6 +26,14 @@
     }
   ],
   "rowsWithGaps": 1,
+  "nextSteps": [
+    "Confirm where the manufacturer is established. If it is outside the EU, the listing also needs an EU responsible person.",
+    "Ask whether an EU importer, authorised representative or fulfilment service provider already acts as responsible person for these products, and get the covered products in writing. If nobody does, one is needed before the products are offered to EU consumers.",
+    "Show a responsible person's details only after they have agreed in writing to cover the product.",
+    "Ask the supplier for the manufacturer's registered name or trade mark, postal address, and email or web address.",
+    "Add the missing picture, product type or identifier to the listing.",
+    "Have someone who knows the product decide which warnings apply, then show them in the language of each country of sale."
+  ],
   "note": "Presence only. Verify scope, identity, coverage and safety information with a human reviewer.",
   "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng"
 }
