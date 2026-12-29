@@ -2,7 +2,7 @@
 
 **一次找出哪些商品缺少 GPSR 要求在商品页展示的制造商或欧盟责任人信息。** 直接用您从亚马逊、Shopify、Etsy 或自有系统导出的表格，在自己的电脑上检查。免费开源，由[霄楚合规](#关于霄楚合规)提供。
 
-[English](README.md) · [在线查一件商品](https://xiaochucompliance.com/agent-check?lang=zh&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [开发者参考](docs/reference.md)
+[English](README.md) · [在线查一件商品](https://xiaochucompliance.com/agent-check?lang=zh&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [开发者参考](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md)
 
 ## 在本机检查商品表
 
@@ -36,7 +36,7 @@ GPSR 商品资料检查 · 商品表.xlsx · 工作表“商品”
 
 手头没有表格？运行 `npx -y gpsr-mcp@0.4.0 template --lang zh` 可输出带一行示例的空白模板。
 
-**不想用终端？** 打开 [gpsr-check.html](web/gpsr-check.html)，点页面上的下载按钮，再用浏览器打开。它能做同样的检查，还能起草发给供应商的消息、生成标签上的联系信息。页面被限制向外发送任何数据。
+**不想用终端？** 打开 [gpsr-check.html](https://github.com/outsmall/gpsr-mcp/blob/main/web/gpsr-check.html)，点页面上的下载按钮，再用浏览器打开。它能做同样的检查，还能起草发给供应商的消息、生成标签上的联系信息。页面被限制向外发送任何数据。
 
 ### 它怎样读您的表格
 
@@ -61,7 +61,7 @@ GPSR 商品资料检查 · 商品表.xlsx · 工作表“商品”
 
 同一个软件包也是本地 MCP 服务，提供 `review_listing_fields` 工具。AI 只发送信息名称，不发送地址。
 
-[添加到 VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.4.0%22%5D%7D) · [Cursor 等客户端的配置](examples/mcp.json) · [Copilot CLI 与 Codex CLI](docs/reference.md#connect-an-ai-assistant-with-npm)
+[添加到 VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.4.0%22%5D%7D) · [Cursor 等客户端的配置](examples/mcp.json) · [Copilot CLI 与 Codex CLI](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md#connect-an-ai-assistant-with-npm)
 
 **Claude Code**
 

@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {dirname, join} from 'node:path';
+import {dirname, join, relative} from 'node:path';
 import {build} from '../scripts/build-web.mjs';
 import {existsSync, readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -22,9 +22,12 @@ for(const file of files) for(const [,pin] of readFileSync(file,'utf8').matchAll(
 // Local links and headings exist. Links to our site say where the visitor came from.
 const slug=h=>h.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').trim().replace(/\s/g,'-');
 const text=f=>readFileSync(f,'utf8').replace(/~~~[\s\S]*?~~~|```[\s\S]*?```/g,'');
+const repo='https://github.com/outsmall/gpsr-mcp/blob/main/';
 const headings=f=>[...text(f).matchAll(/^#+ (.+)$/gm)].map(m=>slug(m[1]));
 for(const file of ['README.md','README.zh.md','docs/reference.md','plugins/gpsr/README.md']){
-  for(const [,target] of text(file).matchAll(/\]\(([^)\s]+)\)/g)){
+  for(const [,link] of text(file).matchAll(/\]\(([^)\s]+)\)/g)){
+    // npm does not ship docs/ or web/, so the READMEs link to them on GitHub. Check those against this checkout.
+    const target=link.startsWith(repo)?relative(dirname(file),link.slice(repo.length)):link;
     if(/^https:\/\/xiaochucompliance\.com\/\w/.test(target)) assert.match(target,/\?lang=(en|zh)&utm_source=gpsr-mcp&utm_medium=\w+&utm_campaign=\w+/,file+' '+target);
     if(/^\w+:/.test(target)) continue;
     const [path,anchor]=target.split('#'), full=path?join(dirname(file),path):file;

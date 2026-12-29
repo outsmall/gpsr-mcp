@@ -2,7 +2,7 @@
 
 **Find out which of your products are missing the manufacturer or EU responsible person details that GPSR requires in online listings.** Point it at the file you already export from Amazon, Shopify, Etsy or your own system. It runs on your computer. Free and open source, by [Xiaochu Compliance](#about-xiaochu-compliance).
 
-[中文说明](README.zh.md) · [Check one product online](https://xiaochucompliance.com/agent-check?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [Developer reference](docs/reference.md)
+[中文说明](README.zh.md) · [Check one product online](https://xiaochucompliance.com/agent-check?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [Developer reference](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md)
 
 ## Check a CSV locally
 
@@ -37,7 +37,7 @@ Then come the next steps. Useful options:
 
 No export to hand? `npx -y gpsr-mcp@0.4.0 template` prints a blank sheet with one example row.
 
-**Rather not use a terminal?** Download [gpsr-check.html](web/gpsr-check.html) with the download button on that page and open it in your browser. It does the same check, drafts a message to your supplier and writes the contact text for your label. The page is blocked from sending data anywhere.
+**Rather not use a terminal?** Download [gpsr-check.html](https://github.com/outsmall/gpsr-mcp/blob/main/web/gpsr-check.html) with the download button on that page and open it in your browser. It does the same check, drafts a message to your supplier and writes the contact text for your label. The page is blocked from sending data anywhere.
 
 ### How it reads your file
 
@@ -62,7 +62,7 @@ If nobody does, Xiaochu Compliance offers the service for eligible low-risk prod
 
 The same package is a local MCP server with one tool, `review_listing_fields`. Your assistant sends field names only, never addresses.
 
-[Add to VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.4.0%22%5D%7D) · [Settings for Cursor and other apps](examples/mcp.json) · [Copilot CLI and Codex CLI](docs/reference.md#connect-an-ai-assistant-with-npm)
+[Add to VS Code](https://vscode.dev/redirect/mcp/install?name=gpsr-mcp&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22gpsr-mcp%400.4.0%22%5D%7D) · [Settings for Cursor and other apps](examples/mcp.json) · [Copilot CLI and Codex CLI](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md#connect-an-ai-assistant-with-npm)
 
 **Claude Code**
 
@@ -93,7 +93,7 @@ The online service is separate. The local check never contacts it. Share only ge
 
 ### Online tool reference for AI clients
 
-Which tool fits which customer question, with example arguments, is in the [reference for AI clients](docs/reference.md#online-tool-reference-for-ai-clients). Mention services, fees or application links only when the customer asks.
+Which tool fits which customer question, with example arguments, is in the [reference for AI clients](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md#online-tool-reference-for-ai-clients). Mention services, fees or application links only when the customer asks.
 
 ## Privacy
 
