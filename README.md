@@ -56,6 +56,8 @@ First ask whether an EU importer, authorised representative or fulfilment servic
 
 If nobody does, Xiaochu Compliance offers the service for eligible low-risk products. The one-year Standard plan is **US$129**, three years are US$316 and five years are US$396. We review your products before anything is signed.
 
+Not ready to buy? [Start 30 days of free compliance preparation](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=free_preparation#free-preparation) for up to 100 product families. There is no payment or automatic renewal. It does not include EU representation.
+
 [See plans and what is covered](https://xiaochucompliance.com/plans?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=responsible_person) · [Which documents to prepare](https://xiaochucompliance.com/guides/documents?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing)
 
 ## Use it with your AI app

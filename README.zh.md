@@ -55,6 +55,8 @@ GPSR 商品资料检查 · 商品表.xlsx · 工作表“商品”
 
 如果确实没有，霄楚合规为符合条件的低风险商品提供这项服务。标准版一年 **880 元**，三年 2,109 元，五年 2,639 元。签约前由人工审核商品。
 
+还没准备好购买？可先[开始 30 天免费合规准备](https://xiaochucompliance.com/plans?lang=zh&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=free_preparation#free-preparation)，最多 100 个产品系列，无需付款，不自动续期。免费准备不包含欧代授权。
+
 [查看套餐和服务范围](https://xiaochucompliance.com/plans?lang=zh&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=responsible_person) · [需要准备哪些资料](https://xiaochucompliance.com/guides/documents?lang=zh&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing)
 
 ## 接入 AI 助手
