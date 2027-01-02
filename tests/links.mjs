@@ -1,10 +1,10 @@
 import {execFileSync} from 'node:child_process';
 import {dirname, join, relative} from 'node:path';
 import {build} from '../scripts/build-web.mjs';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const config=JSON.parse(readFileSync('examples/mcp.json')).mcpServers['gpsr-mcp'];
-const urls=['README.md','README.zh.md'].flatMap(f=>readFileSync(f,'utf8').match(/https:\/\/vscode\.dev\/redirect\/mcp\/install\?[^)]+/g));
+const urls=['README.md','docs/README.zh.md'].flatMap(f=>readFileSync(f,'utf8').match(/https:\/\/vscode\.dev\/redirect\/mcp\/install\?[^)]+/g));
 assert.equal(urls.length,2);
   // both languages install the same server
 for(const url of urls){
@@ -24,9 +24,9 @@ const slug=h=>h.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').trim().replace(/
 const text=f=>readFileSync(f,'utf8').replace(/~~~[\s\S]*?~~~|```[\s\S]*?```/g,'');
 const repo='https://github.com/outsmall/gpsr-mcp/blob/main/';
 const headings=f=>[...text(f).matchAll(/^#+ (.+)$/gm)].map(m=>slug(m[1]));
-for(const file of ['README.md','README.zh.md','docs/reference.md','plugins/gpsr/README.md']){
+for(const file of ['README.md','docs/README.zh.md','docs/reference.md','plugins/gpsr/README.md']){
   for(const [,link] of text(file).matchAll(/\]\(([^)\s]+)\)/g)){
-    // npm does not ship docs/ or web/, so the READMEs link to them on GitHub. Check those against this checkout.
+    // npm ships only the Chinese README from docs/ and nothing from web/, so the READMEs link to the rest on GitHub. Check those against this checkout.
     const target=link.startsWith(repo)?relative(dirname(file),link.slice(repo.length)):link;
     if(/^https:\/\/xiaochucompliance\.com\/\w/.test(target)) assert.match(target,/\?lang=(en|zh)&utm_source=gpsr-mcp&utm_medium=\w+&utm_campaign=\w+/,file+' '+target);
     if(/^\w+:/.test(target)) continue;
@@ -38,4 +38,6 @@ for(const file of ['README.md','README.zh.md','docs/reference.md','plugins/gpsr/
 for(const old of ['check-a-csv-locally','optional-online-gpsr-precheck','online-tool-reference-for-ai-clients','about-xiaochu-compliance']) assert.ok(headings('README.md').includes(old),old);
 
 assert.equal(readFileSync('web/gpsr-check.html','utf8'),build(),'Run node scripts/build-web.mjs');
+// npm shows one root README on the package page and picked the Chinese one for 0.4.0. Keep the English one alone there.
+assert.deepEqual(readdirSync('.').filter(f=>/^readme/i.test(f)),['README.md']);
 console.log('Links, versions and web page passed');

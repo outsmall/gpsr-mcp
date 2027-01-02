@@ -1,6 +1,6 @@
 # Developer reference
 
-[README](../README.md) · [中文说明](../README.zh.md)
+[README](../README.md) · [中文说明](README.zh.md)
 
 [AI apps](#connect-an-ai-assistant-with-npm) · [JSON input](#json-input-for-scripts) · [Agent reference](#agent-reference) · [Troubleshooting](#troubleshooting) · [Run from source](#run-from-source) · [Online tools](#online-tool-reference-for-ai-clients)
 
