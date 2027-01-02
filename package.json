@@ -1,7 +1,7 @@
 {
   "name": "gpsr-mcp",
   "version": "0.4.0",
-  "description": "Check Amazon, Shopify, Etsy or Excel product files for missing GPSR manufacturer and EU responsible person details. Runs locally as a command or MCP server. By Xiaochu Compliance.",
+  "description": "EU product compliance check for GPSR: find missing manufacturer and EU responsible person details in Amazon, Shopify, Etsy, CSV or Excel product files. Local CLI and MCP server by Xiaochu Compliance.",
   "author": "Xiaochu Compliance",
   "license": "MIT",
   "type": "module",
@@ -23,7 +23,7 @@
     "server.mjs",
     "test.mjs",
     "README.md",
-    "README.zh.md",
+    "docs/README.zh.md",
     "skills",
     "examples"
   ],

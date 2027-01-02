@@ -2,7 +2,7 @@
 
 **Find out which of your products are missing the manufacturer or EU responsible person details that GPSR requires in online listings.** Point it at the file you already export from Amazon, Shopify, Etsy or your own system. It runs on your computer. Free and open source, by [Xiaochu Compliance](#about-xiaochu-compliance).
 
-[中文说明](README.zh.md) · [Check one product online](https://xiaochucompliance.com/agent-check?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [Developer reference](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md)
+[中文说明](docs/README.zh.md) · [Check one product online](https://xiaochucompliance.com/agent-check?lang=en&utm_source=gpsr-mcp&utm_medium=readme&utm_campaign=gpsr_listing&utm_content=top#own-product-precheck) · [Developer reference](https://github.com/outsmall/gpsr-mcp/blob/main/docs/reference.md)
 
 ## Check a CSV locally
 
